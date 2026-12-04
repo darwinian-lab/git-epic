@@ -101,7 +101,7 @@ function svgResponse(body: string, maxAgeSeconds: number): ImageResponse {
     status: 200,
     headers: {
       'Content-Type': 'image/svg+xml; charset=utf-8',
-      'Cache-Control': `public, max-age=${maxAgeSeconds}`,
+      'Cache-Control': `public, max-age=${String(maxAgeSeconds)}`,
     },
     body,
   };

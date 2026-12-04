@@ -76,7 +76,7 @@ function placeholderResponse(): ImageResponse {
     status: 200,
     headers: {
       'Content-Type': 'image/svg+xml; charset=utf-8',
-      'Cache-Control': `public, max-age=${CARD_MAX_AGE_SECONDS}`,
+      'Cache-Control': `public, max-age=${String(CARD_MAX_AGE_SECONDS)}`,
     },
     body: renderStillBeingWrittenCard(),
   };

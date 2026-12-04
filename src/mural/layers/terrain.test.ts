@@ -42,7 +42,7 @@ describe('renderTerrain composition', () => {
   it('renders the distant band as a single full-width backdrop rect', () => {
     const band = renderDistantBand(richScene.width, desert);
     expect(band).toMatch(/^<rect /);
-    expect(band).toContain(`width="${richScene.width}"`);
+    expect(band).toContain(`width="${String(richScene.width)}"`);
   });
 
   it('renders one era-ground group per era', () => {

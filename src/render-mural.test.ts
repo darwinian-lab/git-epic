@@ -47,7 +47,7 @@ describe('renderMural', () => {
       const svg = renderMural(snapshot);
       expect(svg.startsWith('<svg')).toBe(true);
       expect(svg.trimEnd().endsWith('</svg>')).toBe(true);
-      expect(svg).toContain(`viewBox="0 0 ${CAMERA_WINDOW_WIDTH} ${MURAL_HEIGHT}"`);
+      expect(svg).toContain(`viewBox="0 0 ${String(CAMERA_WINDOW_WIDTH)} ${String(MURAL_HEIGHT)}"`);
       expect(svg).toContain(`The Epic of ${snapshot.handle}`);
       expectEmbedSafeSvg(svg);
     });

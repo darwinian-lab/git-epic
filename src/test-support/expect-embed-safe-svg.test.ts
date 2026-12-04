@@ -8,31 +8,31 @@ const safeSvg =
 
 describe('expectEmbedSafeSvg', () => {
   it('accepts a minimal safe SVG', () => {
-    expect(() => expectEmbedSafeSvg(safeSvg)).not.toThrow();
+    expect(() => { expectEmbedSafeSvg(safeSvg); }).not.toThrow();
   });
 
   it('rejects a script element', () => {
     const svg = safeSvg.replace('</svg>', '<script>alert(1)</script></svg>');
-    expect(() => expectEmbedSafeSvg(svg)).toThrow();
+    expect(() => { expectEmbedSafeSvg(svg); }).toThrow();
   });
 
   it('rejects an @import rule', () => {
     const svg = safeSvg.replace('</svg>', "<style>@import url('x.css');</style></svg>");
-    expect(() => expectEmbedSafeSvg(svg)).toThrow();
+    expect(() => { expectEmbedSafeSvg(svg); }).toThrow();
   });
 
   it('rejects an event attribute', () => {
     const svg = safeSvg.replace('<rect', '<rect onload="alert(1)"');
-    expect(() => expectEmbedSafeSvg(svg)).toThrow();
+    expect(() => { expectEmbedSafeSvg(svg); }).toThrow();
   });
 
   it('rejects an http:// reference outside the xmlns declaration', () => {
     const svg = safeSvg.replace('</svg>', '<image href="http://evil.example/x.png"/></svg>');
-    expect(() => expectEmbedSafeSvg(svg)).toThrow();
+    expect(() => { expectEmbedSafeSvg(svg); }).toThrow();
   });
 
   it('rejects an https:// reference outside the xmlns declaration', () => {
     const svg = safeSvg.replace('</svg>', '<image href="https://evil.example/x.png"/></svg>');
-    expect(() => expectEmbedSafeSvg(svg)).toThrow();
+    expect(() => { expectEmbedSafeSvg(svg); }).toThrow();
   });
 });

@@ -21,7 +21,7 @@ const DIMENSION_TITLES: Record<StrengthDimension, string> = {
 };
 
 export function deriveBadges(strengths: StrengthsResult): Badge[] {
-  const top = strengths.ranked[0];
+  const top = strengths.ranked.at(0);
   if (!top || top.tier === 0) return [{ label: GENERIC_BADGE_LABEL }];
 
   const badges: Badge[] = [];

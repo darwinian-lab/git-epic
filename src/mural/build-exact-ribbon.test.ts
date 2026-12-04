@@ -6,7 +6,7 @@ import { buildExactRibbon, exactRibbonColumns } from './build-exact-ribbon.js';
 import type { ExportRow } from './pack-era-rows.js';
 import { RIBBON_MIN_DENSITY, bucketRibbon } from './ribbon-buckets.js';
 import type { EraPlacement } from './era-widths.js';
-import type { MuralEra, PlacedEra } from './mural-scene.js';
+import type { PlacedEra } from './mural-scene.js';
 
 function era(startDate: string, endDate: string, x: number, width: number): PlacedEra {
   return { chapter: null, startDate, endDate, tier: 'modern', x, width, slots: [], ribbon: [], title: 'era', motifs: [] };
@@ -57,7 +57,7 @@ describe('exactRibbonColumns (pre-merge model)', () => {
     const dense = daysBetween('2020-01-01', '2021-12-31', (offset) => (offset % 5) + 1);
     const exact = exactRibbonColumns(longRow, dense);
     const placement: EraPlacement = { x: 0, width: 200 };
-    const bucketed = bucketRibbon(longRow.eras[0] as MuralEra, placement, dense);
+    const bucketed = bucketRibbon(longRow.eras[0], placement, dense);
     expect(exact).toHaveLength(differenceInDays('2020-01-01', '2021-12-31'));
     expect(exact.length).toBeGreaterThan(bucketed.length * 3);
   });

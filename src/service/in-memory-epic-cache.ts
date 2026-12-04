@@ -11,16 +11,16 @@ export function createInMemoryEpicCache(maxEntries: number = DEFAULT_MAX_ENTRIES
   };
 
   return {
-    async get(handleKey) {
+    get(handleKey) {
       const entry = entries.get(handleKey);
       if (!entry) {
-        return null;
+        return Promise.resolve(null);
       }
       touch(handleKey, entry);
-      return entry;
+      return Promise.resolve(entry);
     },
 
-    async set(handleKey, entry) {
+    set(handleKey, entry) {
       touch(handleKey, entry);
       if (entries.size > maxEntries) {
         const leastRecentlyUsed = entries.keys().next().value;
@@ -28,6 +28,7 @@ export function createInMemoryEpicCache(maxEntries: number = DEFAULT_MAX_ENTRIES
           entries.delete(leastRecentlyUsed);
         }
       }
+      return Promise.resolve();
     },
   };
 }

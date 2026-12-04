@@ -31,6 +31,7 @@ import {
 import { renderMuralSvg } from './render-mural-svg.js';
 import { WORLD_NAMES, worlds } from './worlds/catalog.js';
 import { resolveWorldName } from './worlds/resolve-world-name.js';
+import { requireDefined } from '../test-support/require-defined.js';
 
 function narrate(snapshot: HistorySnapshot): NarratedChapter[] {
   return detectChapters(snapshot).map((chapter) => ({ chapter, narration: narrateChapter(chapter) }));
@@ -52,7 +53,7 @@ function byteLength(svg: string): number {
 function panAnimateTransform(svg: string): string {
   const match = svg.match(/<animateTransform[^>]*calcMode="spline"[^>]*\/>/);
   expect(match).not.toBeNull();
-  return match![0];
+  return requireDefined(match, 'panning animateTransform')[0];
 }
 
 function placedEra(partial: Partial<PlacedEra> = {}): PlacedEra {
@@ -156,7 +157,7 @@ describe('dwell-and-zip done-when suite', () => {
       const centered = (CAMERA_WINDOW_WIDTH - scene(subWindow).width) / 2;
       expect(svg.startsWith('<svg')).toBe(true);
       expect(svg.trimEnd().endsWith('</svg>')).toBe(true);
-      expect(svg).toContain(`transform="translate(${centered},0)"`);
+      expect(svg).toContain(`transform="translate(${String(centered)},0)"`);
       expect(svg).not.toContain('calcMode="spline"');
       expectEmbedSafeSvg(svg);
     });
@@ -293,10 +294,10 @@ describe('stage-4 three-world done-when suite', () => {
         { status: 200, headers: new Map(), body: contributionsHtml },
       ];
       return {
-        async get() {
+        get() {
           const response = responses.shift();
-          if (!response) throw new Error('unexpected request');
-          return response;
+          if (!response) return Promise.reject(new Error('unexpected request'));
+          return Promise.resolve(response);
         },
       };
     }

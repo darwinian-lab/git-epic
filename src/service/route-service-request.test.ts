@@ -9,8 +9,8 @@ const FRESH_DOCUMENT = '<svg>fresh</svg>';
 const MURAL_DOCUMENT = '<svg>mural</svg>';
 
 class UnusedTransport implements HttpTransport {
-  async get(url: string): Promise<HttpResponse> {
-    throw new Error(`unexpected request: ${url}`);
+  get(url: string): Promise<HttpResponse> {
+    return Promise.reject(new Error(`unexpected request: ${url}`));
   }
 }
 
@@ -166,10 +166,12 @@ describe('routeServiceRequest', () => {
 
   it('returns the still-being-written placeholder at 200 when the handler throws', async () => {
     const throwingCache: EpicCache = {
-      async get() {
-        throw new Error('cache down');
+      get() {
+        return Promise.reject(new Error('cache down'));
       },
-      async set() {},
+      set() {
+        return Promise.resolve();
+      },
     };
 
     const response = await routeServiceRequest(

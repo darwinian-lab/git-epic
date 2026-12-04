@@ -1,17 +1,23 @@
 import tsPlugin from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
 
+const typeScriptFiles = ['src/**/*.ts', 'scripts/**/*.ts'];
+
 export default [
+  ...tsPlugin.configs['flat/strict-type-checked'].map((config) => ({
+    ...config,
+    files: typeScriptFiles,
+  })),
   {
-    files: ['src/**/*.ts'],
+    files: typeScriptFiles,
     languageOptions: {
       parser: tsParser,
-    },
-    plugins: {
-      '@typescript-eslint': tsPlugin,
+      parserOptions: {
+        project: './tsconfig.json',
+        tsconfigRootDir: import.meta.dirname,
+      },
     },
     rules: {
-      ...tsPlugin.configs['recommended'].rules,
       'no-restricted-properties': [
         'error',
         {

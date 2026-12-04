@@ -9,6 +9,7 @@ import { buildMuralScene } from './build-mural-scene.js';
 import { compactCount } from './compact-count.js';
 import type { PlacedEra } from './mural-scene.js';
 import { MAX_BOULEVARD_BANNERS, placeMotifs } from './place-motifs.js';
+import { requireDefined } from '../test-support/require-defined.js';
 
 function inputsFor(fixtureFileName: string): { eras: PlacedEra[]; strengths: StrengthsResult } {
   const snapshot = loadHistorySnapshotFixture(fixtureFileName);
@@ -26,7 +27,7 @@ function motifsFor(fixtureFileName: string) {
 }
 
 function rawValueOf(strengths: StrengthsResult, dimension: StrengthDimension): number {
-  return strengths.ranked.find((score) => score.dimension === dimension)!.rawValue;
+  return requireDefined(strengths.ranked.find((score) => score.dimension === dimension), dimension).rawValue;
 }
 
 const ZERO_DIMENSIONS: StrengthDimension[] = [

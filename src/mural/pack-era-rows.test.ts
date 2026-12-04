@@ -22,7 +22,7 @@ function placedEra(x: number, width: number, title: string): PlacedEra {
 function laidOut(widths: number[], startX = 0): PlacedEra[] {
   let cursor = startX;
   return widths.map((width, index) => {
-    const era = placedEra(cursor, width, `era-${index}`);
+    const era = placedEra(cursor, width, `era-${String(index)}`);
     cursor += width;
     return era;
   });

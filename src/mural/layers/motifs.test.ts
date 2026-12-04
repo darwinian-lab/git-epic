@@ -16,6 +16,7 @@ import { renderMuralSvg } from '../render-mural-svg.js';
 import { renderEraMotifs, renderMotifs } from './motifs.js';
 import { renderRibbon } from './ribbon.js';
 import { renderStructures } from './structures.js';
+import { requireDefined } from '../../test-support/require-defined.js';
 
 function narrate(snapshot: HistorySnapshot): NarratedChapter[] {
   return detectChapters(snapshot).map((chapter) => ({ chapter, narration: narrateChapter(chapter) }));
@@ -28,7 +29,7 @@ function scene(fixtureFileName: string): { scene: MuralScene; strengths: Strengt
 }
 
 function rawValueOf(strengths: StrengthsResult, dimension: StrengthDimension): number {
-  return strengths.ranked.find((score) => score.dimension === dimension)!.rawValue;
+  return requireDefined(strengths.ranked.find((score) => score.dimension === dimension), dimension).rawValue;
 }
 
 const ZERO_DIMENSIONS: StrengthDimension[] = [
@@ -175,7 +176,7 @@ describe('renderEraMotifs per-era accessor', () => {
   it('renders one motif-bearing era as a substring of the full layer', () => {
     const { scene: built, strengths } = scene('rich-history-account.json');
     const placed = placeMotifs(built.eras, strengths);
-    const era = placed.find((candidate) => candidate.motifs.length > 0)!;
+    const era = requireDefined(placed.find((candidate) => candidate.motifs.length > 0), 'an era with motifs');
     const fragment = renderEraMotifs(era, built.worldScale, desert);
     expect(fragment).not.toBe('');
     expect(renderMotifs(placed, built.worldScale, desert)).toContain(fragment);

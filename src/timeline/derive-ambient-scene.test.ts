@@ -6,7 +6,7 @@ import { deriveAmbientScene } from './derive-ambient-scene.js';
 
 function repository(starCount: number): RepositorySummary {
   return {
-    name: `repo-${starCount}`,
+    name: `repo-${String(starCount)}`,
     createdDate: '2020-01-01',
     lastPushedDate: '2020-06-01',
     starCount,

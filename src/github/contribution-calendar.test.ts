@@ -10,13 +10,13 @@ class FakeTransport implements HttpTransport {
     this.responses = [...responses];
   }
 
-  async get(url: string): Promise<HttpResponse> {
+  get(url: string): Promise<HttpResponse> {
     this.requestedUrls.push(url);
     const response = this.responses.shift();
     if (!response) {
       throw new Error(`Unexpected request: ${url}`);
     }
-    return response;
+    return Promise.resolve(response);
   }
 }
 

@@ -24,7 +24,7 @@ function findLongestStreak(contributionDates: string[]): Streak | null {
   let streakStartDate: string | null = null;
   for (let dateIndex = 0; dateIndex < contributionDates.length; dateIndex += 1) {
     streakStartDate ??= contributionDates[dateIndex];
-    const nextDate = contributionDates[dateIndex + 1];
+    const nextDate = contributionDates.at(dateIndex + 1);
     if (nextDate !== undefined && differenceInDays(contributionDates[dateIndex], nextDate) === 1) {
       continue;
     }

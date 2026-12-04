@@ -30,7 +30,7 @@ describe('renderSpineFlow', () => {
   it('loops a drifting current line along the river waterline', () => {
     const svg = renderSpineFlow(WIDTH, river);
     expect(svg).toContain('<line');
-    expect(svg).toContain(`stroke="${river.spine.highlight}"`);
+    expect(svg).toContain(`stroke="${String(river.spine.highlight)}"`);
     expect(svg).toContain('stroke-dasharray');
     expect(svg).toContain('attributeName="stroke-dashoffset"');
     expect(svg).toContain('repeatCount="indefinite"');

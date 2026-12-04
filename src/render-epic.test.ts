@@ -148,8 +148,8 @@ describe('entry point', () => {
       },
     };
     const transport: HttpTransport = {
-      async get() {
-        return { status: 200, headers: new Map(), body: '{}' };
+      get() {
+        return Promise.resolve({ status: 200, headers: new Map(), body: '{}' });
       },
     };
 
