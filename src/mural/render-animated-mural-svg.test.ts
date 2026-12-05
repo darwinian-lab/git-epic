@@ -16,6 +16,7 @@ import { renderSubtitle } from './layers/text.js';
 import { CAMERA_WINDOW_WIDTH, MURAL_HEIGHT, Y_BANDS } from './mural-vocabulary.js';
 import { renderAnimatedMuralSvg } from './render-animated-mural-svg.js';
 import { renderMuralSvg } from './render-mural-svg.js';
+import { requireDefined } from '../test-support/require-defined.js';
 
 function narrate(snapshot: HistorySnapshot): NarratedChapter[] {
   return detectChapters(snapshot).map((chapter) => ({ chapter, narration: narrateChapter(chapter) }));
@@ -83,7 +84,7 @@ function eraGroups(svg: string): string[] {
   const marker = '<g class="mural-era"';
   const groups: string[] = [];
   let cursor = 0;
-  while (true) {
+  for (;;) {
     const open = front.indexOf(marker, cursor);
     if (open < 0) return groups;
     let depth = 0;
@@ -104,7 +105,7 @@ function eraGroups(svg: string): string[] {
 function attribute(fragment: string, name: string): string {
   const match = fragment.match(new RegExp(`${name}="([^"]*)"`));
   expect(match).not.toBeNull();
-  return match![1];
+  return requireDefined(match, `${name} attribute`)[1];
 }
 
 /** Every balanced `<g class="<className>">...</g>` group, in document order. */
@@ -112,7 +113,7 @@ function groupsByClass(svg: string, className: string): string[] {
   const marker = `<g class="${className}"`;
   const groups: string[] = [];
   let cursor = 0;
-  while (true) {
+  for (;;) {
     const open = svg.indexOf(marker, cursor);
     if (open < 0) return groups;
     let depth = 0;
@@ -327,8 +328,9 @@ describe('renderAnimatedMuralSvg HUD overlay', () => {
     const hud = hudGroup(renderAnimatedMuralSvg(richScene));
     const rect = hud.match(/<rect x="([-\d.]+)" y="[-\d.]+" width="([\d.]+)"/);
     expect(rect).not.toBeNull();
-    const left = Number(rect![1]);
-    const width = Number(rect![2]);
+    const frame = requireDefined(rect, 'finale rect');
+    const left = Number(frame[1]);
+    const width = Number(frame[2]);
     expect(left).toBeGreaterThanOrEqual(16);
     expect(left + width).toBeLessThanOrEqual(CAMERA_WINDOW_WIDTH);
     expect(richScene.width).toBeGreaterThan(CAMERA_WINDOW_WIDTH);
@@ -338,8 +340,9 @@ describe('renderAnimatedMuralSvg HUD overlay', () => {
   it('keeps the finale panel in the sky band, clear of structures', () => {
     const hud = hudGroup(renderAnimatedMuralSvg(richScene));
     const rect = hud.match(/<rect x="[-\d.]+" y="([-\d.]+)" width="[\d.]+" height="([\d.]+)"/);
-    const top = Number(rect![1]);
-    const height = Number(rect![2]);
+    const panel = requireDefined(rect, 'finale panel rect');
+    const top = Number(panel[1]);
+    const height = Number(panel[2]);
     expect(top).toBe(84);
     expect(top + height).toBeLessThanOrEqual(Y_BANDS.skyBottom);
   });
@@ -405,7 +408,7 @@ describe('renderAnimatedMuralSvg rest-window ambient loops', () => {
 
   it('keeps ambient on the inner motif, beat on the era group', () => {
     const scene = withMotifs(richScene, [motifAt('crowd', 1400)]);
-    const tail = eraGroups(renderAnimatedMuralSvg(scene)).at(-1)!;
+    const tail = requireDefined(eraGroups(renderAnimatedMuralSvg(scene)).at(-1), 'the last era group');
     expect(tail).toContain('<g class="mural-era" opacity="0"');
     expect(tail).toContain('<g class="mural-ambient">');
     expect(tail.indexOf('<g class="mural-ambient">')).toBeGreaterThan(tail.indexOf('<g class="mural-era"'));

@@ -3,7 +3,8 @@ import { fetchGitHubSnapshot } from '../src/github/fetch-github-snapshot.js';
 import { formatFetchGitHubSnapshotResult } from '../src/github/format-fetch-github-snapshot-result.js';
 import { writeRenderedSnapshotFile } from '../src/github/live-snapshot-files.js';
 
-const [handle, outputPathArgument] = process.argv.slice(2);
+const handle = process.argv.at(2);
+const outputPathArgument = process.argv.at(3);
 
 if (!handle) {
   console.error('usage: pnpm render-github-handle <handle> [output-svg-path]');

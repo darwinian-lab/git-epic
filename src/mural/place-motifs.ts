@@ -100,7 +100,7 @@ function plaqueFor(score: StrengthScore, kind: MuralMotifKind): string | undefin
 
 /** A neutral, plaque-free banner so a zero account still reads as a hopeful camp, never a "0 ★" gate. */
 function neutralSpec(strengths: StrengthsResult): MotifSpec | undefined {
-  const headline = strengths.ranked[0];
+  const headline = strengths.ranked.at(0);
   if (!headline) return undefined;
   return { dimension: headline.dimension, kind: 'banner', tier: 0, count: 1, standout: false };
 }

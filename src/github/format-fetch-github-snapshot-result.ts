@@ -26,5 +26,5 @@ function rateLimitMessage(handle: string, retryAfterSeconds: number | null): str
     return `GitHub rate limit reached for ${handle}. Retry later.`;
   }
 
-  return `GitHub rate limit reached for ${handle}. Retry after ${retryAfterSeconds} seconds.`;
+  return `GitHub rate limit reached for ${handle}. Retry after ${String(retryAfterSeconds)} seconds.`;
 }

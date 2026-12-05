@@ -13,6 +13,7 @@ import { Y_BANDS } from '../mural-vocabulary.js';
 import { desert } from '../worlds/desert.js';
 import { renderMuralSvg } from '../render-mural-svg.js';
 import { renderEraStructures, renderStructures } from './structures.js';
+import { requireDefined } from '../../test-support/require-defined.js';
 
 function narrate(snapshot: HistorySnapshot): NarratedChapter[] {
   return detectChapters(snapshot).map((chapter) => ({ chapter, narration: narrateChapter(chapter) }));
@@ -86,7 +87,7 @@ describe('renderEraStructures per-era accessor', () => {
   });
 
   it('renders one era as a substring of the full layer', () => {
-    const era = richScene.eras.find((candidate) => candidate.slots.length > 0)!;
+    const era = requireDefined(richScene.eras.find((candidate) => candidate.slots.length > 0), 'an era with slots');
     const fragment = renderEraStructures(era, richScene.worldScale, desert);
     expect(fragment).not.toBe('');
     expect(renderStructures(richScene.eras, richScene.worldScale, desert)).toContain(fragment);
@@ -131,7 +132,7 @@ describe('renderStructures no small-account decay', () => {
     const allowed = new Set<string>();
     for (const tier of tiers) {
       allowed.add(desert.structureFill[tier].body);
-      if (desert.structureFill[tier].accent !== undefined) allowed.add(desert.structureFill[tier].accent as string);
+      if (desert.structureFill[tier].accent !== undefined) allowed.add(desert.structureFill[tier].accent);
     }
     const fills = [...svg.matchAll(/fill="([^"]*)"/g)].map((match) => match[1]);
     expect(fills.length).toBeGreaterThan(0);

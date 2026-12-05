@@ -5,9 +5,9 @@ import type { HttpResponse, HttpTransport } from './http-transport.js';
 class RecordingTransport implements HttpTransport {
   readonly calls: { url: string; headers?: Readonly<Record<string, string>> }[] = [];
 
-  async get(url: string, headers?: Readonly<Record<string, string>>): Promise<HttpResponse> {
+  get(url: string, headers?: Readonly<Record<string, string>>): Promise<HttpResponse> {
     this.calls.push({ url, headers });
-    return { status: 200, headers: new Map(), body: '' };
+    return Promise.resolve({ status: 200, headers: new Map(), body: '' });
   }
 }
 

@@ -4,6 +4,7 @@ import { buildHistorySnapshot } from '../test-support/build-history-snapshot.js'
 import { buildRepositorySummary } from '../test-support/build-repository-summary.js';
 import { scoreStrengths } from './score-strengths.js';
 import { stableStrengthsJson } from './stable-strengths-json.js';
+import { requireDefined } from '../test-support/require-defined.js';
 
 function contributionDays(total: number) {
   return total === 0 ? [] : [{ date: '2024-01-01', count: total }];
@@ -20,15 +21,22 @@ const richSnapshot = buildHistorySnapshot({
   ],
 });
 
+type StableStrengthsShape = {
+  ranked: object[];
+  topDimension: object;
+  unavailable: string[];
+  dominantLanguage: object | null;
+};
+
 describe('stableStrengthsJson', () => {
   it('emits result, score, and dominant-language keys in a fixed order', () => {
     const json = stableStrengthsJson(scoreStrengths(richSnapshot));
-    const parsed = JSON.parse(json);
+    const parsed = JSON.parse(json) as StableStrengthsShape;
 
     expect(Object.keys(parsed)).toEqual(['ranked', 'topDimension', 'unavailable', 'dominantLanguage']);
-    expect(Object.keys(parsed.ranked[0])).toEqual(['dimension', 'rawValue', 'tier', 'reach']);
+    expect(Object.keys(requireDefined(parsed.ranked[0], 'first ranked score'))).toEqual(['dimension', 'rawValue', 'tier', 'reach']);
     expect(Object.keys(parsed.topDimension)).toEqual(['dimension', 'rawValue', 'tier', 'reach']);
-    expect(Object.keys(parsed.dominantLanguage)).toEqual(['name', 'repoShare']);
+    expect(Object.keys(requireDefined(parsed.dominantLanguage, 'dominant language'))).toEqual(['name', 'repoShare']);
   });
 
   it('pretty-prints with two-space indent and a trailing newline', () => {
@@ -46,7 +54,7 @@ describe('stableStrengthsJson', () => {
       issuesOpenedCount: null,
     });
 
-    const parsed = JSON.parse(stableStrengthsJson(scoreStrengths(snapshot)));
+    const parsed = JSON.parse(stableStrengthsJson(scoreStrengths(snapshot))) as StableStrengthsShape;
 
     expect(parsed.dominantLanguage).toBeNull();
     expect(parsed.unavailable).toEqual(['pullRequests', 'issues']);

@@ -26,7 +26,7 @@ const greatStreakTemplate = (days: string): string =>
   `Then began the relentless campaign: ${days} days of unbroken toil.`;
 
 const prolificacyTemplate = (year: number): string =>
-  `Then came the year of abundance: the labors of ${year} doubled those of the year before.`;
+  `Then came the year of abundance: the labors of ${String(year)} doubled those of the year before.`;
 
 const flagshipRiseTemplate = (repoName: string, stars: string): string =>
   `And lo, ${repoName} rose from nothing, and ${stars} stars gathered to witness it.`;
@@ -42,7 +42,7 @@ const spelledMilestoneThresholds = {
 } as const;
 
 const languageEraTemplate = (year: number, fromLanguage: string): string =>
-  `In the year ${year}, the developer forsook ${fromLanguage}, and there was much refactoring.`;
+  `In the year ${String(year)}, the developer forsook ${fromLanguage}, and there was much refactoring.`;
 
 export function narrateChapter(chapter: Chapter): string {
   const kind = chapter.kind;

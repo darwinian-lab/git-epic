@@ -20,5 +20,5 @@ const server = createServer((request, response) => {
 });
 
 server.listen(port, () => {
-  console.log(`git-epic image endpoint listening on http://localhost:${port}`);
+  console.log(`git-epic image endpoint listening on http://localhost:${String(port)}`);
 });

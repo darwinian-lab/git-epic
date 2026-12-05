@@ -77,7 +77,7 @@ function titleCardContent(segment: TitleCardSegment): string {
       letterSpacing: TYPOGRAPHY.titleLetterSpacing,
     }) +
     fadingRule(CENTER_X - 130, 232, 260) +
-    centeredText(`· est. ${segment.originYear} ·`, CENTER_X, 258, {
+    centeredText(`· est. ${String(segment.originYear)} ·`, CENTER_X, 258, {
       fontSize: 16,
       fill: PALETTE.dimText,
       letterSpacing: 4,

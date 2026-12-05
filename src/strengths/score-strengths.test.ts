@@ -5,6 +5,7 @@ import { buildRepositorySummary } from '../test-support/build-repository-summary
 import { scoreStrengths } from './score-strengths.js';
 import { DIMENSION_TIER_THRESHOLDS } from './tier-thresholds.js';
 import { RANKING_TIE_BREAK_ORDER, STRENGTH_DIMENSIONS } from './strength-dimensions.js';
+import { requireDefined } from '../test-support/require-defined.js';
 
 function contributionDays(total: number) {
   return total === 0 ? [] : [{ date: '2024-01-01', count: total }];
@@ -125,9 +126,12 @@ describe('scoreStrengths', () => {
 
   it('keeps reach monotonic in rawValue and clamps above t4 to 1', () => {
     const reachForStars = (starCount: number) =>
-      scoreStrengths(
-        buildHistorySnapshot({ repositories: [buildRepositorySummary({ starCount })] }),
-      ).ranked.find((score) => score.dimension === 'stars')!.reach;
+      requireDefined(
+        scoreStrengths(
+          buildHistorySnapshot({ repositories: [buildRepositorySummary({ starCount })] }),
+        ).ranked.find((score) => score.dimension === 'stars'),
+        'the stars score',
+      ).reach;
 
     const [t1, t2, t3, t4] = DIMENSION_TIER_THRESHOLDS.stars;
     const samples = [0, 1, t1, t2, t3, t4, t4 * 10];

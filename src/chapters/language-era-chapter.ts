@@ -25,7 +25,7 @@ export function detectLanguageEraChapters(snapshot: HistorySnapshot): LanguageEr
     if (incumbentLanguage !== null && dominantLanguage !== incumbentLanguage) {
       chapters.push({
         kind: 'language-era',
-        date: `${year}-01-01`,
+        date: `${String(year)}-01-01`,
         year,
         fromLanguage: incumbentLanguage,
         toLanguage: dominantLanguage,
