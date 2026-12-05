@@ -194,14 +194,35 @@
           "type": "integer",
           "exclusiveMinimum": 0,
           "maximum": 9007199254740991
+        },
+        "max_fixing": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "max_fix_builds_per_day": {
+          "default": 10,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
         }
       },
       "additionalProperties": false
     },
+    "build_strategy": {
+      "default": "scheduled",
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "continuous"
+      ]
+    },
     "schedules": {
       "default": {
         "triage": "0 6 * * *",
-        "build": "0 * * * *"
+        "build": "0 * * * *",
+        "fix": "30 * * * *"
       },
       "type": "object",
       "propertyNames": {
@@ -245,6 +266,7 @@
             "enum": [
               "triage",
               "build",
+              "fix",
               "gate",
               "owner-decision"
             ]
@@ -261,6 +283,7 @@
                 "enum": [
                   "triage",
                   "build",
+                  "fix",
                   "gate",
                   "owner-decision"
                 ]

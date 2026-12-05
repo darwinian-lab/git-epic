@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=config.schema.json
-thin_factory_version: ae48de5f98e8310e816e4fe16c49ca25b54a0fa2
+thin_factory_version: 92157ae6bdd6538e258dbc2c8519adcb4f86a98c
 tracker: { provider: linear, team: TES }
 code_host: { provider: github, repository: darwinian-lab/git-epic }
 owners: [mohasarc]
@@ -8,9 +8,10 @@ harness:
   default: claude-code
 check_commands: [pnpm typecheck, pnpm lint, pnpm test, pnpm build]
 ci_workflows: [CI]
-caps: { max_building: 1, max_in_review: 3, max_builds_per_day: 3, max_gate_rounds: 3 }
+caps: { max_building: 2, max_in_review: 5, max_builds_per_day: 10, max_gate_rounds: 3, max_fixing: 2, max_fix_builds_per_day: 10 }
 schedules:
   triage: "0 6 * * *"
   build: "0 * * * *"
+  fix: "30 * * * *"
 status_lines: true
 agent_timeout_minutes: 350
