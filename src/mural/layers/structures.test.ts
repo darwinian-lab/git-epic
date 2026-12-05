@@ -134,7 +134,7 @@ describe('renderStructures no small-account decay', () => {
       allowed.add(desert.structureFill[tier].body);
       if (desert.structureFill[tier].accent !== undefined) allowed.add(desert.structureFill[tier].accent);
     }
-    const fills = [...svg.matchAll(/fill="([^"]*)"/g)].map((match) => match[1]);
+    const fills = [...svg.matchAll(/fill="([^"]*)"/g)].map((match) => match[1] ?? '');
     expect(fills.length).toBeGreaterThan(0);
     expect(fills.every((fill) => allowed.has(fill))).toBe(true);
   });

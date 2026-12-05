@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Y_BANDS } from './mural-vocabulary.js';
 import type { EraPlacement } from './era-widths.js';
 import { allocateSlots } from './allocate-slots.js';
+import { itemAt } from '../collections/item-at.js';
 
 const PLACEMENT: EraPlacement = { x: 100, width: 200 };
 
@@ -15,7 +16,7 @@ describe('allocateSlots geometry', () => {
       expect(slot.baselineY).toBe(Y_BANDS.roadBaseline);
     }
     for (let index = 0; index + 1 < slots.length; index++) {
-      expect(slots[index].x + slots[index].width).toBeLessThanOrEqual(slots[index + 1].x + 1e-9);
+      expect(itemAt(slots, index).x + itemAt(slots, index).width).toBeLessThanOrEqual(itemAt(slots, index + 1).x + 1e-9);
     }
   });
 

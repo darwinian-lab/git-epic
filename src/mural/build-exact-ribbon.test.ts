@@ -7,14 +7,15 @@ import type { ExportRow } from './pack-era-rows.js';
 import { RIBBON_MIN_DENSITY, bucketRibbon } from './ribbon-buckets.js';
 import type { EraPlacement } from './era-widths.js';
 import type { PlacedEra } from './mural-scene.js';
+import { itemAt } from '../collections/item-at.js';
 
 function era(startDate: string, endDate: string, x: number, width: number): PlacedEra {
   return { chapter: null, startDate, endDate, tier: 'modern', x, width, slots: [], ribbon: [], title: 'era', motifs: [] };
 }
 
 function rowOf(eras: PlacedEra[]): ExportRow {
-  const first = eras[0];
-  const last = eras[eras.length - 1];
+  const first = itemAt(eras, 0);
+  const last = itemAt(eras, eras.length - 1);
   const startX = first.x;
   const endX = last.x + last.width;
   return { eras, startX, endX, width: endX - startX, index: 0 };
@@ -48,7 +49,7 @@ describe('exactRibbonColumns (pre-merge model)', () => {
 
   it('counts a contribution on the closing boundary in the final column', () => {
     const columns = exactRibbonColumns(row, [{ date: '2020-03-01', count: 9 }]);
-    expect(columns[columns.length - 1].count).toBe(9);
+    expect(itemAt(columns, columns.length - 1).count).toBe(9);
     expect(columns.slice(0, -1).every((column) => column.count === 0)).toBe(true);
   });
 
@@ -57,7 +58,7 @@ describe('exactRibbonColumns (pre-merge model)', () => {
     const dense = daysBetween('2020-01-01', '2021-12-31', (offset) => (offset % 5) + 1);
     const exact = exactRibbonColumns(longRow, dense);
     const placement: EraPlacement = { x: 0, width: 200 };
-    const bucketed = bucketRibbon(longRow.eras[0], placement, dense);
+    const bucketed = bucketRibbon(itemAt(longRow.eras, 0), placement, dense);
     expect(exact).toHaveLength(differenceInDays('2020-01-01', '2021-12-31'));
     expect(exact.length).toBeGreaterThan(bucketed.length * 3);
   });
@@ -72,8 +73,8 @@ describe('buildExactRibbon (time-linear, byte-controlled)', () => {
 
     const widths = new Set(columns.map((column) => column.width));
     expect(widths.size).toBe(1);
-    const last = columns[columns.length - 1];
-    expect(columns[0].x).toBeCloseTo(row.startX, 6);
+    const last = itemAt(columns, columns.length - 1);
+    expect(itemAt(columns, 0).x).toBeCloseTo(row.startX, 6);
     expect(last.x + last.width).toBeCloseTo(row.startX + row.width, 6);
   });
 
@@ -93,9 +94,9 @@ describe('buildExactRibbon (time-linear, byte-controlled)', () => {
     const row = rowOf([era('2020-01-01', '2020-03-01', 0, 200)]);
     const columns = buildExactRibbon(row, []);
     expect(columns).toHaveLength(1);
-    expect(columns[0].density).toBe(RIBBON_MIN_DENSITY);
-    expect(columns[0].x).toBeCloseTo(0, 6);
-    expect(columns[0].width).toBeCloseTo(200, 6);
+    expect(itemAt(columns, 0).density).toBe(RIBBON_MIN_DENSITY);
+    expect(itemAt(columns, 0).x).toBeCloseTo(0, 6);
+    expect(itemAt(columns, 0).width).toBeCloseTo(200, 6);
   });
 
   it('run-length-merges adjacent equal-density days, preserving span coverage', () => {
@@ -103,7 +104,7 @@ describe('buildExactRibbon (time-linear, byte-controlled)', () => {
     const days = daysBetween('2020-01-01', '2020-03-01', (offset) => (offset < 20 ? 3 : 0));
     const columns = buildExactRibbon(row, days);
     expect(columns.length).toBeLessThan(exactRibbonColumns(row, days).length);
-    const last = columns[columns.length - 1];
+    const last = itemAt(columns, columns.length - 1);
     expect(last.x + last.width).toBeCloseTo(200, 6);
     const densities = new Set(columns.map((column) => column.density));
     expect(densities.size).toBe(2);

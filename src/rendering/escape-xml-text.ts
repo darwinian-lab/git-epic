@@ -7,5 +7,5 @@ const XML_ESCAPES: Record<string, string> = {
 };
 
 export function escapeXmlText(text: string): string {
-  return text.replace(/[&<>"']/g, (character) => XML_ESCAPES[character]);
+  return text.replace(/[&<>"']/g, (character) => XML_ESCAPES[character] ?? character);
 }

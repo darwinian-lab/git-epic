@@ -1,3 +1,4 @@
+import { itemAt } from '../../collections/item-at.js';
 import { deriveSeedFromHandle } from '../../timeline/derive-seed-from-handle.js';
 import { WORLD_NAMES } from './catalog.js';
 import type { WorldName } from './world.js';
@@ -12,5 +13,5 @@ export function resolveWorldName(param: string | null, handle: string): WorldNam
     return param as WorldName;
   }
   const seed = deriveSeedFromHandle(handle.toLowerCase());
-  return WORLD_NAMES[seed % WORLD_NAMES.length];
+  return itemAt(WORLD_NAMES, seed % WORLD_NAMES.length);
 }

@@ -21,7 +21,7 @@ export type PresentDayCardSegment = {
   startSeconds: number;
   durationSeconds: number;
   capturedAtDate: string;
-  contributionTotalPlaque?: string;
+  contributionTotalPlaque?: string | undefined;
 };
 
 export type TimelineSegment = TitleCardSegment | ChapterSceneSegment | PresentDayCardSegment;

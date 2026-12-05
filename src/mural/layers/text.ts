@@ -1,3 +1,4 @@
+import { itemAt } from '../../collections/item-at.js';
 import type { MuralScene, PlacedEra } from '../mural-scene.js';
 import { Y_BANDS } from '../mural-vocabulary.js';
 import { svgText } from './svg-text.js';
@@ -41,7 +42,7 @@ export function eraTitleText(era: PlacedEra): string {
 }
 
 function presentDayLabelText(scene: MuralScene): string {
-  const presentDay = scene.eras[scene.eras.length - 1];
+  const presentDay = itemAt(scene.eras, scene.eras.length - 1);
   return svgText(scene.presentDayLabel, presentDay.x + presentDay.width / 2, PRESENT_DAY_LABEL_Y, {
     fontSize: 11,
     anchor: 'middle',
@@ -51,7 +52,7 @@ function presentDayLabelText(scene: MuralScene): string {
 
 function contributionTotalPlaqueText(scene: MuralScene): string {
   if (!scene.contributionTotalPlaque) return '';
-  const presentDay = scene.eras[scene.eras.length - 1];
+  const presentDay = itemAt(scene.eras, scene.eras.length - 1);
   return svgText(scene.contributionTotalPlaque, presentDay.x + presentDay.width / 2, CONTRIBUTION_PLAQUE_Y, {
     fontSize: 14,
     anchor: 'middle',

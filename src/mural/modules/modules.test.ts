@@ -19,6 +19,7 @@ import { propModule } from './prop.js';
 import { sideRoadModule } from './side-road.js';
 import { structureModule } from './structure.js';
 import { tentModule } from './tent.js';
+import { itemAt } from '../../collections/item-at.js';
 
 type Module = (opts: { fill: ModuleFill; heightScale: number }) => string;
 
@@ -47,7 +48,7 @@ function countElements(svg: string): number {
 }
 
 function fillValues(svg: string): string[] {
-  return [...svg.matchAll(/fill="([^"]*)"/g)].map((match) => match[1]);
+  return [...svg.matchAll(/fill="([^"]*)"/g)].map((match) => match[1] ?? '');
 }
 
 function localCoordinates(svg: string): number[] {
@@ -58,7 +59,7 @@ function localCoordinates(svg: string): number[] {
   }
   const pointsPattern = /points="([^"]*)"/g;
   for (const match of svg.matchAll(pointsPattern)) {
-    for (const token of match[1].split(/[\s,]+/).filter(Boolean)) {
+    for (const token of itemAt(match, 1).split(/[\s,]+/).filter(Boolean)) {
       numbers.push(Number(token));
     }
   }

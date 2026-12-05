@@ -7,6 +7,7 @@ import { buildHistorySnapshot } from '../test-support/build-history-snapshot.js'
 import { loadHistorySnapshotFixture } from '../test-support/load-history-snapshot-fixture.js';
 import type { NarratedChapter } from '../timeline/build-timeline.js';
 import { partitionEras } from './partition-eras.js';
+import { itemAt } from '../collections/item-at.js';
 
 function narrate(snapshot: Parameters<typeof detectChapters>[0]): NarratedChapter[] {
   return detectChapters(snapshot).map((chapter) => ({ chapter, narration: narrateChapter(chapter) }));
@@ -23,14 +24,14 @@ describe.each(['rich-history-account', 'fifteen-year-overflow'])(
     const eras = partitionEras(snapshot, narrate(snapshot));
 
     it('spans firstPublicActivityDate to capturedAtDate', () => {
-      expect(eras[0].startDate).toBe(snapshot.firstPublicActivityDate);
-      expect(eras[eras.length - 1].endDate).toBe(snapshot.capturedAtDate);
+      expect(itemAt(eras, 0).startDate).toBe(snapshot.firstPublicActivityDate);
+      expect(itemAt(eras, eras.length - 1).endDate).toBe(snapshot.capturedAtDate);
     });
 
     it('is contiguous with no gap or overlap', () => {
       for (let index = 0; index + 1 < eras.length; index++) {
-        expect(eras[index].endDate).toBe(eras[index + 1].startDate);
-        expect(eras[index].startDate <= eras[index].endDate).toBe(true);
+        expect(itemAt(eras, index).endDate).toBe(itemAt(eras, index + 1).startDate);
+        expect(itemAt(eras, index).startDate <= itemAt(eras, index).endDate).toBe(true);
       }
     });
 
@@ -61,9 +62,9 @@ describe('partitionEras windows', () => {
     const eras = partitionEras(snapshot, [origin, flagship]);
 
     expect(eras).toHaveLength(3);
-    expect(eras[1].chapter?.kind).toBe('flagship-rise');
-    expect(eras[1].startDate).toBe(midpoint('2020-01-01', '2022-01-01'));
-    expect(eras[1].endDate).toBe(midpoint('2022-01-01', '2026-01-01'));
+    expect(itemAt(eras, 1).chapter?.kind).toBe('flagship-rise');
+    expect(itemAt(eras, 1).startDate).toBe(midpoint('2020-01-01', '2022-01-01'));
+    expect(itemAt(eras, 1).endDate).toBe(midpoint('2022-01-01', '2026-01-01'));
   });
 
   it('yields two contiguous eras for a lone origin plus present day', () => {
@@ -71,11 +72,11 @@ describe('partitionEras windows', () => {
     const eras = partitionEras(snapshot, [origin]);
 
     expect(eras).toHaveLength(2);
-    expect(eras[0].chapter?.kind).toBe('origin');
-    expect(eras[1].chapter).toBeNull();
-    expect(eras[0].endDate).toBe(eras[1].startDate);
-    expect(eras[0].startDate).toBe('2020-01-01');
-    expect(eras[1].endDate).toBe('2026-01-01');
+    expect(itemAt(eras, 0).chapter?.kind).toBe('origin');
+    expect(itemAt(eras, 1).chapter).toBeNull();
+    expect(itemAt(eras, 0).endDate).toBe(itemAt(eras, 1).startDate);
+    expect(itemAt(eras, 0).startDate).toBe('2020-01-01');
+    expect(itemAt(eras, 1).endDate).toBe('2026-01-01');
   });
 });
 

@@ -1,3 +1,4 @@
+import { itemAt } from '../collections/item-at.js';
 import { differenceInDays } from '../dates/difference-in-days.js';
 import type { ContributionDay } from '../history-snapshot.js';
 import { RIBBON_PITCH } from './mural-vocabulary.js';
@@ -27,7 +28,7 @@ export function bucketRibbon(
   for (const day of eraContributionDays) {
     const offset = differenceInDays(era.startDate, day.date);
     const index = Math.min(columnCount - 1, Math.max(0, Math.floor((offset / spanDays) * columnCount)));
-    columnCounts[index] += day.count;
+    columnCounts[index] = itemAt(columnCounts, index) + day.count;
   }
 
   const daysPerColumn = spanDays / columnCount;

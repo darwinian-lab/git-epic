@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { propModule } from '../modules/prop.js';
 import { tentModule } from '../modules/tent.js';
 import { desert } from './desert.js';
+import { itemAt } from '../../collections/item-at.js';
 
 const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/;
 
@@ -95,7 +96,7 @@ describe('desert world', () => {
     expect(offsets[0]).toBe(0);
     expect(offsets[offsets.length - 1]).toBe(1);
     for (let index = 1; index < offsets.length; index += 1) {
-      expect(offsets[index]).toBeGreaterThan(offsets[index - 1]);
+      expect(offsets[index]).toBeGreaterThan(itemAt(offsets, index - 1));
     }
   });
 });

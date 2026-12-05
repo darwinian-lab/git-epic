@@ -1,3 +1,4 @@
+import { itemAt } from '../collections/item-at.js';
 import type { StrengthScore, StrengthsResult } from '../strengths/score-strengths.js';
 import type { StrengthDimension } from '../strengths/strength-dimensions.js';
 import { compactCount } from './compact-count.js';
@@ -52,13 +53,13 @@ export function placeMotifs(eras: PlacedEra[], strengths: StrengthsResult): Plac
 
   if (specs.length === 0) {
     const neutral = neutralSpec(strengths);
-    if (neutral) perEra[eras.length - 1].push(neutral);
+    if (neutral) itemAt(perEra, eras.length - 1).push(neutral);
   } else {
     const hosts = hostOrder(eras);
-    specs.forEach((spec, index) => perEra[hosts[index % hosts.length]].push(spec));
+    specs.forEach((spec, index) => itemAt(perEra, itemAt(hosts, index % hosts.length)).push(spec));
   }
 
-  return eras.map((era, index) => ({ ...era, motifs: layOutLanes(perEra[index], era, worldScale) }));
+  return eras.map((era, index) => ({ ...era, motifs: layOutLanes(itemAt(perEra, index), era, worldScale) }));
 }
 
 function qualifyingSpecs(strengths: StrengthsResult, worldScale: WorldScale): MotifSpec[] {
@@ -67,8 +68,8 @@ function qualifyingSpecs(strengths: StrengthsResult, worldScale: WorldScale): Mo
     .map((score) => toSpec(score));
 
   const gap = SPIKE_BASELINE[worldScale] + SPIKE_TIER_GAP;
-  const spikeIndex = specs.findIndex((spec) => spec.tier >= gap);
-  if (spikeIndex >= 0) specs[spikeIndex].standout = true;
+  const spikeSpec = specs.find((spec) => spec.tier >= gap);
+  if (spikeSpec) spikeSpec.standout = true;
   return specs;
 }
 
@@ -110,7 +111,7 @@ function hostOrder(eras: PlacedEra[]): number[] {
   const hostable = eras.length > 1 ? eras.slice(0, -1) : eras;
   return hostable
     .map((_, index) => index)
-    .sort((a, b) => eras[b].width - eras[a].width || a - b);
+    .sort((a, b) => itemAt(eras, b).width - itemAt(eras, a).width || a - b);
 }
 
 function layOutLanes(specs: MotifSpec[], era: PlacedEra, worldScale: WorldScale): MuralMotif[] {

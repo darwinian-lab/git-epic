@@ -13,6 +13,7 @@ import type { MuralScene } from './mural-scene.js';
 import { MURAL_HEIGHT, Y_BANDS } from './mural-vocabulary.js';
 import { renderMuralSvg } from './render-mural-svg.js';
 import { SKY_GRADIENT_ID } from './layers/sky.js';
+import { itemAt } from '../collections/item-at.js';
 
 function narrate(snapshot: HistorySnapshot): NarratedChapter[] {
   return detectChapters(snapshot).map((chapter) => ({ chapter, narration: narrateChapter(chapter) }));
@@ -90,10 +91,10 @@ describe('renderMuralSvg seams and local origins', () => {
       })
       .sort((a, b) => a.start - b.start);
     expect(spans).toHaveLength(richScene.eras.length);
-    expect(spans[0].start).toBe(0);
-    expect(spans[spans.length - 1].end).toBe(richScene.width);
+    expect(itemAt(spans, 0).start).toBe(0);
+    expect(itemAt(spans, spans.length - 1).end).toBe(richScene.width);
     for (let i = 0; i + 1 < spans.length; i++) {
-      expect(spans[i].end).toBeGreaterThanOrEqual(spans[i + 1].start);
+      expect(itemAt(spans, i).end).toBeGreaterThanOrEqual(itemAt(spans, i + 1).start);
     }
   });
 

@@ -10,6 +10,7 @@ import type { MuralScene } from '../mural-scene.js';
 import { SEAM_FEATHER_WIDTH } from '../mural-vocabulary.js';
 import { desert } from '../worlds/desert.js';
 import { renderDistantBand, renderEraGround, renderTerrain } from './terrain.js';
+import { itemAt } from '../../collections/item-at.js';
 
 type GroundRect = { left: number; right: number };
 
@@ -54,18 +55,18 @@ describe('renderTerrain composition', () => {
 describe('renderEraGround bounds', () => {
   it('spans exactly [0, width] with full-strip bounds', () => {
     const rects = groundRects(renderEraGround(0, richScene.width, richScene.eras, desert));
-    expect(rects[0].left).toBe(0);
-    expect(rects[rects.length - 1].right).toBe(richScene.width);
+    expect(itemAt(rects, 0).left).toBe(0);
+    expect(itemAt(rects, rects.length - 1).right).toBe(richScene.width);
   });
 
   it('pins the edge rects to explicit row bounds without overrun', () => {
-    const [first, ...rest] = richScene.eras;
-    const rowEras = [first, ...rest.slice(0, 1)];
-    const leftX = rowEras[0].x;
-    const rightX = rowEras[rowEras.length - 1].x + rowEras[rowEras.length - 1].width;
+    const rowEras = richScene.eras.slice(0, 2);
+    const leftX = itemAt(rowEras, 0).x;
+    const lastRowEra = itemAt(rowEras, rowEras.length - 1);
+    const rightX = lastRowEra.x + lastRowEra.width;
     const rects = groundRects(renderEraGround(leftX, rightX, rowEras, desert));
-    expect(rects[0].left).toBe(leftX);
-    expect(rects[rects.length - 1].right).toBe(rightX);
+    expect(itemAt(rects, 0).left).toBe(leftX);
+    expect(itemAt(rects, rects.length - 1).right).toBe(rightX);
     for (const rect of rects) {
       expect(rect.left).toBeGreaterThanOrEqual(leftX);
       expect(rect.right).toBeLessThanOrEqual(rightX + SEAM_FEATHER_WIDTH);
@@ -74,7 +75,7 @@ describe('renderEraGround bounds', () => {
 
   it('keeps interior seam overrun on the middle eras', () => {
     const rects = groundRects(renderEraGround(0, richScene.width, richScene.eras, desert));
-    const secondEra = richScene.eras[1];
-    expect(rects[1].right).toBeCloseTo(secondEra.x + secondEra.width + SEAM_FEATHER_WIDTH, 2);
+    const secondEra = itemAt(richScene.eras, 1);
+    expect(itemAt(rects, 1).right).toBeCloseTo(secondEra.x + secondEra.width + SEAM_FEATHER_WIDTH, 2);
   });
 });

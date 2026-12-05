@@ -11,6 +11,7 @@ import { packEraRows } from './pack-era-rows.js';
 import { STATIC_ROW_WIDTH } from './mural-vocabulary.js';
 import { RIBBON_MIN_DENSITY } from './ribbon-buckets.js';
 import { WORLD_NAMES } from './worlds/catalog.js';
+import { itemAt } from '../collections/item-at.js';
 
 const RICH_FIXTURE = 'rich-history-account.json';
 const DENSE_FIXTURE = 'fifteen-year-overflow.json';
@@ -45,8 +46,8 @@ describe('static-export done-when suite', () => {
     it('conserves every in-span contribution into the row columns', () => {
       const snapshot = loadHistorySnapshotFixture(RICH_FIXTURE);
       for (const row of rows(snapshot)) {
-        const start = row.eras[0].startDate;
-        const end = row.eras[row.eras.length - 1].endDate;
+        const start = itemAt(row.eras, 0).startDate;
+        const end = itemAt(row.eras, row.eras.length - 1).endDate;
         const expected = snapshot.contributionDays
           .filter((day) => day.date >= start && day.date <= end)
           .reduce((sum, day) => sum + day.count, 0);
@@ -93,14 +94,14 @@ describe('static-export done-when suite', () => {
       const snapshot = loadHistorySnapshotFixture(SINGLE_COMMIT_FIXTURE);
       const packed = rows(snapshot);
       expect(packed).toHaveLength(1);
-      expect(packed[0].width).toBeLessThan(STATIC_ROW_WIDTH);
+      expect(itemAt(packed, 0).width).toBeLessThan(STATIC_ROW_WIDTH);
       expect(isComplete(renderMuralExport(snapshot))).toBe(true);
     });
 
     it('draws a zero-activity account as one floor-band camp row', () => {
       const packed = rows(zeroActivitySnapshot);
       expect(packed).toHaveLength(1);
-      const columns = exactRibbonColumns(packed[0], zeroActivitySnapshot.contributionDays);
+      const columns = exactRibbonColumns(itemAt(packed, 0), zeroActivitySnapshot.contributionDays);
       expect(columns.every((column) => column.density === RIBBON_MIN_DENSITY)).toBe(true);
       const svg = renderMuralExport(zeroActivitySnapshot);
       expect(isComplete(svg)).toBe(true);

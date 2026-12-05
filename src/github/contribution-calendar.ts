@@ -41,7 +41,7 @@ export function parseContributionCalendarHtml(html: string): ContributionDay[] {
 
   for (const match of html.matchAll(contributionElementPattern)) {
     const element = match[0];
-    const date = match.groups?.date;
+    const date = match.groups?.['date'];
     if (!date) {
       continue;
     }
@@ -57,35 +57,35 @@ export function parseContributionCalendarHtml(html: string): ContributionDay[] {
 
 function parseContributionCount(element: string): number {
   const dataCountMatch = element.match(/\bdata-count="(?<count>\d+)"/);
-  if (dataCountMatch?.groups?.count) {
-    return Number(dataCountMatch.groups.count);
+  if (dataCountMatch?.groups?.['count']) {
+    return Number(dataCountMatch.groups['count']);
   }
 
   const ariaLabelMatch = element.match(/\baria-label="(?<label>[^"]+)"/);
-  const ariaLabel = ariaLabelMatch?.groups?.label;
+  const ariaLabel = ariaLabelMatch?.groups?.['label'];
   if (!ariaLabel || ariaLabel.startsWith('No contributions')) {
     return 0;
   }
 
   const countMatch = ariaLabel.match(/^(?<count>\d+) contributions?/);
-  return countMatch?.groups?.count ? Number(countMatch.groups.count) : 0;
+  return countMatch?.groups?.['count'] ? Number(countMatch.groups['count']) : 0;
 }
 
 function parseTooltipContributionCount(html: string, element: string): number {
   const idMatch = element.match(/\bid="(?<id>[^"]+)"/);
-  const id = idMatch?.groups?.id;
+  const id = idMatch?.groups?.['id'];
   if (!id) {
     return 0;
   }
 
   const tooltipPattern = new RegExp(`<tool-tip[^>]*\\bfor="${escapeRegExp(id)}"[^>]*>(?<label>.*?)</tool-tip>`, 's');
-  const label = html.match(tooltipPattern)?.groups?.label.trim();
+  const label = html.match(tooltipPattern)?.groups?.['label']?.trim();
   if (!label || label.startsWith('No contributions')) {
     return 0;
   }
 
   const countMatch = label.match(/^(?<count>\d+) contributions?/);
-  return countMatch?.groups?.count ? Number(countMatch.groups.count) : 0;
+  return countMatch?.groups?.['count'] ? Number(countMatch.groups['count']) : 0;
 }
 
 function addContributionDays(target: Map<string, ContributionDay>, contributionDays: ContributionDay[]): void {
@@ -102,7 +102,7 @@ function parseContributionYearUrls(html: string): string[] {
   const hrefPattern = /\bhref="(?<href>\/users\/[^"]+\/contributions\?[^"]+)"/g;
 
   for (const match of html.matchAll(hrefPattern)) {
-    const href = match.groups?.href;
+    const href = match.groups?.['href'];
     if (href) {
       urls.push(`https://github.com${decodeHtmlAttribute(href)}`);
     }

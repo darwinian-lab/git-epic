@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Chapter } from '../chapters/chapter.js';
 import type { MuralEra } from './mural-scene.js';
 import { ERA_BASE_WIDTH, MURAL_MARGIN_X, layOutEras } from './era-widths.js';
+import { itemAt } from '../collections/item-at.js';
 
 function era(kind: Chapter['kind'] | null, tier: MuralEra['tier']): MuralEra {
   const chapter = kind === null ? null : ({ kind } as unknown as Chapter);
@@ -13,9 +14,9 @@ const ERAS: MuralEra[] = [era('origin', 'ancient'), era('flagship-rise', 'classi
 describe('layOutEras offsets', () => {
   it('places eras contiguously left to right after the left margin', () => {
     const { placements } = layOutEras(ERAS, 'town');
-    expect(placements[0].x).toBe(MURAL_MARGIN_X);
+    expect(itemAt(placements, 0).x).toBe(MURAL_MARGIN_X);
     for (let index = 0; index + 1 < placements.length; index++) {
-      expect(placements[index].x + placements[index].width).toBeCloseTo(placements[index + 1].x, 6);
+      expect(itemAt(placements, index).x + itemAt(placements, index).width).toBeCloseTo(itemAt(placements, index + 1).x, 6);
     }
   });
 
@@ -27,7 +28,7 @@ describe('layOutEras offsets', () => {
 
   it('gives the present-day era the reserved present-day width', () => {
     const { placements } = layOutEras(ERAS, 'town');
-    expect(placements[2].width).toBeCloseTo(ERA_BASE_WIDTH['present-day'], 6);
+    expect(itemAt(placements, 2).width).toBeCloseTo(ERA_BASE_WIDTH['present-day'], 6);
   });
 });
 
@@ -37,7 +38,7 @@ describe('layOutEras worldScale modulation', () => {
       const { placements } = layOutEras(ERAS, worldScale);
       const bases = [ERA_BASE_WIDTH.origin, ERA_BASE_WIDTH['flagship-rise'], ERA_BASE_WIDTH['present-day']];
       placements.forEach((placement, index) => {
-        expect(Math.abs(placement.width - bases[index])).toBeLessThanOrEqual(bases[index] * 0.15 + 1e-9);
+        expect(Math.abs(placement.width - itemAt(bases, index))).toBeLessThanOrEqual(itemAt(bases, index) * 0.15 + 1e-9);
       });
     }
   });

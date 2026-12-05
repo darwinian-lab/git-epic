@@ -17,6 +17,7 @@ import { CAMERA_WINDOW_WIDTH, MURAL_HEIGHT, Y_BANDS } from './mural-vocabulary.j
 import { renderAnimatedMuralSvg } from './render-animated-mural-svg.js';
 import { renderMuralSvg } from './render-mural-svg.js';
 import { requireDefined } from '../test-support/require-defined.js';
+import { itemAt } from '../collections/item-at.js';
 
 function narrate(snapshot: HistorySnapshot): NarratedChapter[] {
   return detectChapters(snapshot).map((chapter) => ({ chapter, narration: narrateChapter(chapter) }));
@@ -105,7 +106,7 @@ function eraGroups(svg: string): string[] {
 function attribute(fragment: string, name: string): string {
   const match = fragment.match(new RegExp(`${name}="([^"]*)"`));
   expect(match).not.toBeNull();
-  return requireDefined(match, `${name} attribute`)[1];
+  return requireDefined(match, `${name} attribute`)[1] ?? '';
 }
 
 /** Every balanced `<g class="<className>">...</g>` group, in document order. */
@@ -240,8 +241,8 @@ describe('renderAnimatedMuralSvg per-era intro beats', () => {
   it('rises and fades a dwelled era in from its settled dwell start', () => {
     const { eraTimings } = buildCameraTrack(richScene.eras, richScene.width);
     const dwelledIndex = eraTimings.findIndex((timing) => timing.dwelled);
-    const group = eraGroups(renderAnimatedMuralSvg(richScene))[dwelledIndex];
-    const begin = `${formatSvgNumber(eraTimings[dwelledIndex].dwellStartSeconds + BEAT_SETTLE_SECONDS)}s`;
+    const group = itemAt(eraGroups(renderAnimatedMuralSvg(richScene)), dwelledIndex);
+    const begin = `${formatSvgNumber(itemAt(eraTimings, dwelledIndex).dwellStartSeconds + BEAT_SETTLE_SECONDS)}s`;
 
     const opacity = group.slice(group.indexOf('<animate '));
     expect(attribute(opacity, 'attributeName')).toBe('opacity');
@@ -349,7 +350,7 @@ describe('renderAnimatedMuralSvg HUD overlay', () => {
 
   it('gates the finale fade on the present-day dwell settling', () => {
     const { eraTimings } = buildCameraTrack(richScene.eras, richScene.width);
-    const presentDay = eraTimings[eraTimings.length - 1];
+    const presentDay = itemAt(eraTimings, eraTimings.length - 1);
     expect(presentDay.dwelled).toBe(true);
     const hud = hudGroup(renderAnimatedMuralSvg(richScene));
     expect(hud).toContain('<g class="mural-finale" opacity="0">');
@@ -369,7 +370,7 @@ describe('renderAnimatedMuralSvg rest-window ambient loops', () => {
   it('sways an in-window banner and leaves off-window motifs still', () => {
     const ambient = groupsByClass(renderAnimatedMuralSvg(richScene), 'mural-ambient');
     expect(ambient).toHaveLength(1);
-    const loop = ambient[0].slice(ambient[0].indexOf('<animateTransform'));
+    const loop = itemAt(ambient, 0).slice(itemAt(ambient, 0).indexOf('<animateTransform'));
     expect(attribute(loop, 'type')).toBe('rotate');
     expect(loop).toContain('repeatCount="indefinite"');
   });
@@ -382,7 +383,7 @@ describe('renderAnimatedMuralSvg rest-window ambient loops', () => {
     );
     const ambient = groupsByClass(renderAnimatedMuralSvg(scene), 'mural-ambient');
     expect(ambient).toHaveLength(1);
-    const glow = ambient[0].slice(ambient[0].indexOf('<animate '));
+    const glow = itemAt(ambient, 0).slice(itemAt(ambient, 0).indexOf('<animate '));
     expect(attribute(glow, 'attributeName')).toBe('opacity');
     expect(glow).toContain('repeatCount="indefinite"');
     expect(glow).not.toContain('<animateTransform');
@@ -392,7 +393,7 @@ describe('renderAnimatedMuralSvg rest-window ambient loops', () => {
     const scene = withMotifs(richScene, [motifAt('crowd', 1400)]);
     const ambient = groupsByClass(renderAnimatedMuralSvg(scene), 'mural-ambient');
     expect(ambient).toHaveLength(1);
-    const bob = ambient[0].slice(ambient[0].indexOf('<animateTransform'));
+    const bob = itemAt(ambient, 0).slice(itemAt(ambient, 0).indexOf('<animateTransform'));
     expect(attribute(bob, 'type')).toBe('translate');
     expect(bob).toContain('repeatCount="indefinite"');
   });

@@ -9,6 +9,7 @@ import type { PlacedEra } from './mural-scene.js';
 import { buildCameraTrack, DWELL_KEYSPLINE, ZIP_KEYSPLINE } from './build-camera.js';
 import { CAMERA_WINDOW_WIDTH } from './mural-vocabulary.js';
 import { MAX_DWELLED_ERAS, REPLAY_MAX_SECONDS, REPLAY_MIN_SECONDS } from './camera-track.js';
+import { itemAt } from '../collections/item-at.js';
 
 function placedEra(partial: Partial<PlacedEra> = {}): PlacedEra {
   return {
@@ -57,7 +58,7 @@ describe('buildCameraTrack — rich metropolis', () => {
 
     expect(eraTimings).toHaveLength(richScene.eras.length);
     expect(dwelled.length).toBeLessThanOrEqual(MAX_DWELLED_ERAS);
-    expect(eraTimings[eraTimings.length - 1].dwelled).toBe(true);
+    expect(itemAt(eraTimings, eraTimings.length - 1).dwelled).toBe(true);
     expect(track.totalSeconds).toBeGreaterThanOrEqual(REPLAY_MIN_SECONDS);
     expect(track.totalSeconds).toBeLessThanOrEqual(REPLAY_MAX_SECONDS);
   });
@@ -85,8 +86,8 @@ describe('buildCameraTrack — selection', () => {
     const { eraTimings } = buildCameraTrack(eras, eras.length * 300);
 
     expect(eraTimings.filter((timing) => timing.dwelled).length).toBe(MAX_DWELLED_ERAS);
-    expect(eraTimings[6].dwelled).toBe(true);
-    expect(eraTimings[1].dwelled).toBe(false);
+    expect(itemAt(eraTimings, 6).dwelled).toBe(true);
+    expect(itemAt(eraTimings, 1).dwelled).toBe(false);
   });
 });
 
@@ -101,14 +102,14 @@ describe('buildCameraTrack — dark-age hold', () => {
 
     const darkAgeIndex = 1;
     expect(eraTimings).toHaveLength(eras.length);
-    expect(eraTimings[darkAgeIndex].dwelled).toBe(true);
+    expect(itemAt(eraTimings, darkAgeIndex).dwelled).toBe(true);
 
-    const dwellStart = eraTimings[darkAgeIndex].dwellStartSeconds;
+    const dwellStart = itemAt(eraTimings, darkAgeIndex).dwellStartSeconds;
     const stopAt = track.keyTimes.findIndex(
       (keyTime) => Math.abs(keyTime * track.totalSeconds - dwellStart) < 1e-6,
     );
     expect(stopAt).toBeGreaterThanOrEqual(0);
-    expect(Math.abs(track.values[stopAt] - track.values[stopAt + 1])).toBeLessThan(0.5);
+    expect(Math.abs(itemAt(track.values, stopAt) - itemAt(track.values, stopAt + 1))).toBeLessThan(0.5);
   });
 });
 
@@ -120,7 +121,7 @@ describe('buildCameraTrack — sub-window grace floor', () => {
 
     expect(track.values).toHaveLength(1);
     expect(track.values[0]).toBeCloseTo((CAMERA_WINDOW_WIDTH - sceneWidth) / 2, 6);
-    expect(eraTimings[0].dwelled).toBe(true);
+    expect(itemAt(eraTimings, 0).dwelled).toBe(true);
   });
 });
 
@@ -143,7 +144,7 @@ describe('buildCameraTrack — track well-formedness', () => {
     expect(track.values).toHaveLength(track.keyTimes.length);
     expect(track.keySplines).toHaveLength(track.keyTimes.length - 1);
     for (let index = 1; index < track.keyTimes.length; index++) {
-      expect(track.keyTimes[index]).toBeGreaterThan(track.keyTimes[index - 1]);
+      expect(track.keyTimes[index]).toBeGreaterThan(itemAt(track.keyTimes, index - 1));
     }
     track.keyTimes.forEach((keyTime) => {
       expect(keyTime).toBeGreaterThanOrEqual(0);

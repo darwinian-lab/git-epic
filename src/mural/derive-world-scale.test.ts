@@ -5,15 +5,22 @@ import type { RepositorySummary } from '../history-snapshot.js';
 import { buildHistorySnapshot } from '../test-support/build-history-snapshot.js';
 import { loadHistorySnapshotFixture } from '../test-support/load-history-snapshot-fixture.js';
 import { deriveWorldScale } from './derive-world-scale.js';
+import { itemAt } from '../collections/item-at.js';
 
 function strengthsWithReaches(reaches: number[]): StrengthsResult {
   const ranked: StrengthScore[] = reaches.map((reach, index) => ({
-    dimension: STRENGTH_DIMENSIONS[index],
+    dimension: itemAt(STRENGTH_DIMENSIONS, index),
     rawValue: 0,
     tier: 0,
     reach,
   }));
-  return { ranked, topDimension: ranked[0], unavailable: [], dominantLanguage: null };
+  const topDimension: StrengthScore = ranked[0] ?? {
+    dimension: itemAt(STRENGTH_DIMENSIONS, 0),
+    rawValue: 0,
+    tier: 0,
+    reach: 0,
+  };
+  return { ranked, topDimension, unavailable: [], dominantLanguage: null };
 }
 
 describe('deriveWorldScale bands', () => {

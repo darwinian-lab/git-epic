@@ -8,6 +8,7 @@ import type { HistorySnapshot } from '../history-snapshot.js';
 import type { NarratedChapter } from '../timeline/build-timeline.js';
 import { MURAL_HEIGHT } from './mural-vocabulary.js';
 import { buildMuralScene } from './build-mural-scene.js';
+import { itemAt } from '../collections/item-at.js';
 
 function narrate(snapshot: HistorySnapshot): NarratedChapter[] {
   return detectChapters(snapshot).map((chapter) => ({ chapter, narration: narrateChapter(chapter) }));
@@ -31,7 +32,7 @@ describe('buildMuralScene over the rich fixture', () => {
   it('lays eras out contiguously across the strip', () => {
     const eras = built.eras;
     for (let index = 0; index + 1 < eras.length; index++) {
-      expect(eras[index].x + eras[index].width).toBeCloseTo(eras[index + 1].x, 6);
+      expect(itemAt(eras, index).x + itemAt(eras, index).width).toBeCloseTo(itemAt(eras, index + 1).x, 6);
     }
   });
 
@@ -60,7 +61,7 @@ describe('buildMuralScene grace floor', () => {
     });
     const built = scene(snapshot);
     expect(built.worldScale).toBe('camp');
-    expect(built.eras[built.eras.length - 1].chapter).toBeNull();
+    expect(itemAt(built.eras, built.eras.length - 1).chapter).toBeNull();
     const structures = built.eras.flatMap((era) => era.slots).filter((slot) => slot.type === 'structure');
     expect(structures.length).toBeGreaterThanOrEqual(1);
     expect(built.subtitle.length).toBeGreaterThan(0);
@@ -77,7 +78,7 @@ describe('buildMuralScene grace floor', () => {
     const built = scene(snapshot);
     expect(built.worldScale).toBe('camp');
     expect(built.eras).toHaveLength(1);
-    expect(built.eras[0].slots.some((slot) => slot.type === 'structure')).toBe(true);
+    expect(itemAt(built.eras, 0).slots.some((slot) => slot.type === 'structure')).toBe(true);
     expect(built.subtitle.length).toBeGreaterThan(0);
   });
 });

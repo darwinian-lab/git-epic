@@ -31,7 +31,7 @@ async function routeToImageHandler(
     return methodNotAllowedResponse();
   }
 
-  const [pathname, queryString = ''] = (request.url ?? '').split('?');
+  const [pathname = '', queryString = ''] = (request.url ?? '').split('?');
   if (!pathname.endsWith(SVG_SUFFIX)) {
     return notFoundResponse();
   }

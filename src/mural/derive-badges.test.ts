@@ -4,6 +4,7 @@ import { scoreStrengths } from '../strengths/score-strengths.js';
 import { buildHistorySnapshot } from '../test-support/build-history-snapshot.js';
 import { loadHistorySnapshotFixture } from '../test-support/load-history-snapshot-fixture.js';
 import { deriveBadges } from './derive-badges.js';
+import { itemAt } from '../collections/item-at.js';
 
 function badgesFor(fixtureFileName: string): string[] {
   const strengths = scoreStrengths(loadHistorySnapshotFixture(fixtureFileName));
@@ -85,7 +86,7 @@ describe('deriveBadges', () => {
     const strengths = scoreStrengths(snapshot);
 
     expect(strengths.dominantLanguage?.repoShare).toBe(0.5);
-    expect(strengths.ranked[0].tier).toBeGreaterThanOrEqual(1);
-    expect(deriveBadges(strengths)[0].label).toMatch(/ Specialist$/);
+    expect(itemAt(strengths.ranked, 0).tier).toBeGreaterThanOrEqual(1);
+    expect(itemAt(deriveBadges(strengths), 0).label).toMatch(/ Specialist$/);
   });
 });

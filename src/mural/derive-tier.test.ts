@@ -3,6 +3,7 @@ import { buildHistorySnapshot } from '../test-support/build-history-snapshot.js'
 import type { NarratedChapter } from '../timeline/build-timeline.js';
 import { deriveTier } from './derive-tier.js';
 import { partitionEras } from './partition-eras.js';
+import { itemAt } from '../collections/item-at.js';
 
 const SPAN_START = '2020-01-01';
 const SPAN_END = '2026-01-01';
@@ -37,8 +38,8 @@ describe('era tiers from partitionEras', () => {
       { chapter: { kind: 'flagship-rise', date: '2024-06-01', repoName: 'atlas', starCount: 500 }, narration: '' },
     ];
     const eras = partitionEras(snapshot, chapters);
-    expect(eras[0].tier).toBe('ancient');
-    expect(eras[eras.length - 1].tier).toBe('modern');
+    expect(itemAt(eras, 0).tier).toBe('ancient');
+    expect(itemAt(eras, eras.length - 1).tier).toBe('modern');
   });
 
   it('skips classical for a short two-era history', () => {

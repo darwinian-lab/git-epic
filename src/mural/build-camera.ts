@@ -1,3 +1,4 @@
+import { itemAt } from '../collections/item-at.js';
 import type { Chapter } from '../chapters/chapter.js';
 import type { PlacedEra } from './mural-scene.js';
 import { CAMERA_WINDOW_WIDTH } from './mural-vocabulary.js';
@@ -39,9 +40,9 @@ export function buildCameraTrack(eras: PlacedEra[], sceneWidth: number): CameraT
   const dwelledIndices = selectDwelledEras(eras);
   reportZippedEras(eras, dwelledIndices);
 
-  const stops = dwelledIndices.map((index) => dwellStop(eras[index], sceneWidth));
+  const stops = dwelledIndices.map((index) => dwellStop(itemAt(eras, index), sceneWidth));
   const durations = normalizeDurations(
-    dwelledIndices.map((index) => baseDwellSeconds(eras[index])),
+    dwelledIndices.map((index) => baseDwellSeconds(itemAt(eras, index))),
   );
   return assembleTrack(eras, dwelledIndices, stops, durations);
 }
@@ -79,8 +80,8 @@ function assembleTrack(
       keyframeSeconds.push(cursor);
       values.push(stop.startX);
     }
-    dwellStartByIndex.set(dwelledIndices[order], cursor);
-    cursor += dwellSeconds[order];
+    dwellStartByIndex.set(itemAt(dwelledIndices, order), cursor);
+    cursor += itemAt(dwellSeconds, order);
     keyframeSeconds.push(cursor);
     values.push(stop.endX);
     keySplines.push(DWELL_KEYSPLINE);

@@ -4,6 +4,7 @@ import { pineModule } from '../modules/pine.js';
 import { desert } from './desert.js';
 import { mountain } from './mountain.js';
 import { river } from './river.js';
+import { itemAt } from '../../collections/item-at.js';
 
 const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/;
 
@@ -86,7 +87,7 @@ describe('mountain world', () => {
     expect(offsets[0]).toBe(0);
     expect(offsets[offsets.length - 1]).toBe(1);
     for (let index = 1; index < offsets.length; index += 1) {
-      expect(offsets[index]).toBeGreaterThan(offsets[index - 1]);
+      expect(offsets[index]).toBeGreaterThan(itemAt(offsets, index - 1));
     }
   });
 });

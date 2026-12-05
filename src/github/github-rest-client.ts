@@ -136,7 +136,7 @@ function parseNextLink(linkHeader: string | undefined): string | null {
   for (const link of linkHeader.split(',')) {
     const match = link.match(/<([^>]+)>;\s*rel="next"/);
     if (match) {
-      return match[1];
+      return match[1] ?? null;
     }
   }
 
