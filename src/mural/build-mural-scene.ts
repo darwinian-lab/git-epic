@@ -2,6 +2,7 @@ import type { ContributionDay, HistorySnapshot } from '../history-snapshot.js';
 import type { StrengthsResult } from '../strengths/score-strengths.js';
 import type { NarratedChapter } from '../timeline/build-timeline.js';
 import { allocateSlots } from './allocate-slots.js';
+import { contributionTotalPlaque } from './contribution-total-plaque.js';
 import { deriveBadges } from './derive-badges.js';
 import { deriveWorldScale } from './derive-world-scale.js';
 import { layOutEras } from './era-widths.js';
@@ -56,6 +57,7 @@ export function buildMuralScene(
     badges: deriveBadges(strengths),
     subtitle: stripSubtitle(snapshot, strengths),
     presentDayLabel: PRESENT_DAY_LABEL,
+    contributionTotalPlaque: contributionTotalPlaque(snapshot.contributionDays),
     accessibleTitle: accessibleTitle(snapshot.handle),
     accessibleDescription: accessibleDescription(narratedChapters),
   };

@@ -71,6 +71,7 @@ export type MuralScene = {
   badges: Badge[];
   subtitle: string;
   presentDayLabel: string;
+  contributionTotalPlaque?: string;
   accessibleTitle: string;
   accessibleDescription: string;
 };

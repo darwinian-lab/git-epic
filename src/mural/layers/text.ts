@@ -5,6 +5,7 @@ import { svgText } from './svg-text.js';
 const SUBTITLE_Y = 28;
 const ERA_TITLE_Y = 52;
 const PRESENT_DAY_LABEL_Y = Y_BANDS.roadBaseline - 10;
+const CONTRIBUTION_PLAQUE_Y = PRESENT_DAY_LABEL_Y - 16;
 
 /**
  * The visible strip text: the handle-plus-fact subtitle top-left, an all-caps title
@@ -16,7 +17,8 @@ export function renderText(scene: MuralScene): string {
   return (
     renderSubtitle(scene) +
     scene.eras.map(eraTitleText).join('') +
-    presentDayLabelText(scene)
+    presentDayLabelText(scene) +
+    contributionTotalPlaqueText(scene)
   );
 }
 
@@ -43,6 +45,17 @@ function presentDayLabelText(scene: MuralScene): string {
   return svgText(scene.presentDayLabel, presentDay.x + presentDay.width / 2, PRESENT_DAY_LABEL_Y, {
     fontSize: 11,
     anchor: 'middle',
+    letterSpacing: 1,
+  });
+}
+
+function contributionTotalPlaqueText(scene: MuralScene): string {
+  if (!scene.contributionTotalPlaque) return '';
+  const presentDay = scene.eras[scene.eras.length - 1];
+  return svgText(scene.contributionTotalPlaque, presentDay.x + presentDay.width / 2, CONTRIBUTION_PLAQUE_Y, {
+    fontSize: 14,
+    anchor: 'middle',
+    fontWeight: 'bold',
     letterSpacing: 1,
   });
 }

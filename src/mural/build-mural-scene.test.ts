@@ -101,3 +101,23 @@ describe('buildMuralScene determinism and seed independence', () => {
     );
   });
 });
+
+describe('buildMuralScene contribution total plaque', () => {
+  it('sums every contribution day into a compact plaque', () => {
+    const snapshot = buildHistorySnapshot({
+      contributionDays: [
+        { date: '2020-01-01', count: 1000 },
+        { date: '2020-01-02', count: 200 },
+        { date: '2020-01-03', count: 34 },
+      ],
+    });
+    const scene = buildMuralScene(snapshot, [], scoreStrengths(snapshot));
+    expect(scene.contributionTotalPlaque).toBe('1.2k');
+  });
+
+  it('has no plaque when the account has no contribution days', () => {
+    const snapshot = buildHistorySnapshot({ contributionDays: [] });
+    const scene = buildMuralScene(snapshot, [], scoreStrengths(snapshot));
+    expect(scene.contributionTotalPlaque).toBeUndefined();
+  });
+});
