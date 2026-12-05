@@ -1,3 +1,4 @@
+import { itemAt } from '../collections/item-at.js';
 import type { HistorySnapshot, RepositorySummary } from '../history-snapshot.js';
 import {
   RANKING_TIE_BREAK_ORDER,
@@ -34,7 +35,7 @@ export function scoreStrengths(snapshot: HistorySnapshot): StrengthsResult {
 
   return {
     ranked,
-    topDimension: ranked[0],
+    topDimension: itemAt(ranked, 0),
     unavailable,
     dominantLanguage: deriveDominantLanguage(snapshot.repositories),
   };
@@ -67,11 +68,12 @@ function reachFor(rawValue: number, thresholds: TierThresholds): number {
 
   const lowerKnot = [0, ...thresholds];
   for (let band = 0; band < thresholds.length; band++) {
-    const bandStart = lowerKnot[band];
-    const bandEnd = lowerKnot[band + 1];
+    const bandStart = itemAt(lowerKnot, band);
+    const bandEnd = itemAt(lowerKnot, band + 1);
     if (rawValue <= bandEnd) {
       const fraction = (rawValue - bandStart) / (bandEnd - bandStart);
-      return BAND_KNOTS[band] + fraction * (BAND_KNOTS[band + 1] - BAND_KNOTS[band]);
+      const knotStart = itemAt(BAND_KNOTS, band);
+      return knotStart + fraction * (itemAt(BAND_KNOTS, band + 1) - knotStart);
     }
   }
   return 1;
@@ -104,11 +106,14 @@ function deriveDominantLanguage(repositories: RepositorySummary[]): DominantLang
     }
   }
 
-  const [name, stats] = [...byLanguage.entries()].sort(([nameA, a], [nameB, b]) => {
-    if (b.count !== a.count) return b.count - a.count;
-    if (b.maxStars !== a.maxStars) return b.maxStars - a.maxStars;
-    return nameA.localeCompare(nameB);
-  })[0];
+  const [name, stats] = itemAt(
+    [...byLanguage.entries()].sort(([nameA, a], [nameB, b]) => {
+      if (b.count !== a.count) return b.count - a.count;
+      if (b.maxStars !== a.maxStars) return b.maxStars - a.maxStars;
+      return nameA.localeCompare(nameB);
+    }),
+    0,
+  );
 
   return { name, repoShare: stats.count / languageRepos.length };
 }

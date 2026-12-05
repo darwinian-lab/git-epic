@@ -5,6 +5,7 @@ import { RIBBON_PITCH } from './mural-vocabulary.js';
 import type { EraPlacement } from './era-widths.js';
 import type { MuralEra } from './mural-scene.js';
 import { bucketRibbon } from './ribbon-buckets.js';
+import { itemAt } from '../collections/item-at.js';
 
 const ERA: MuralEra = {
   chapter: null,
@@ -32,11 +33,11 @@ describe('bucketRibbon geometry', () => {
   it('emits round(eraWidth / RIBBON_PITCH) contiguous columns spanning the era width', () => {
     const columns = bucketRibbon(ERA, PLACEMENT, boomDays());
     expect(columns).toHaveLength(Math.round(PLACEMENT.width / RIBBON_PITCH));
-    expect(columns[0].x).toBeCloseTo(PLACEMENT.x, 6);
-    const last = columns[columns.length - 1];
+    expect(itemAt(columns, 0).x).toBeCloseTo(PLACEMENT.x, 6);
+    const last = itemAt(columns, columns.length - 1);
     expect(last.x + last.width).toBeCloseTo(PLACEMENT.x + PLACEMENT.width, 6);
     for (let index = 0; index + 1 < columns.length; index++) {
-      expect(columns[index].x + columns[index].width).toBeCloseTo(columns[index + 1].x, 6);
+      expect(itemAt(columns, index).x + itemAt(columns, index).width).toBeCloseTo(itemAt(columns, index + 1).x, 6);
     }
   });
 
@@ -54,7 +55,7 @@ describe('bucketRibbon geometry', () => {
 
   it('counts a day on the closing boundary in the final column', () => {
     const columns = bucketRibbon(ERA, PLACEMENT, [{ date: ERA.endDate, count: 9 }]);
-    const last = columns[columns.length - 1];
-    expect(last.density).toBeGreaterThan(columns[0].density);
+    const last = itemAt(columns, columns.length - 1);
+    expect(last.density).toBeGreaterThan(itemAt(columns, 0).density);
   });
 });

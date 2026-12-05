@@ -11,8 +11,9 @@ export function detectDarkAgeChapters(snapshot: HistorySnapshot): DarkAgeChapter
 
   const chapters: DarkAgeChapter[] = [];
   for (let dayIndex = 1; dayIndex < contributionDays.length; dayIndex += 1) {
-    const contributionDateBeforeGap = contributionDays[dayIndex - 1].date;
-    const returnDate = contributionDays[dayIndex].date;
+    const contributionDateBeforeGap = contributionDays[dayIndex - 1]?.date;
+    const returnDate = contributionDays[dayIndex]?.date;
+    if (contributionDateBeforeGap === undefined || returnDate === undefined) continue;
     const gapDays = differenceInDays(contributionDateBeforeGap, returnDate) - 1;
     if (gapDays < DARK_AGE_THRESHOLD_DAYS) continue;
     chapters.push({
@@ -23,7 +24,8 @@ export function detectDarkAgeChapters(snapshot: HistorySnapshot): DarkAgeChapter
     });
   }
 
-  const lastContributionDate = contributionDays[contributionDays.length - 1].date;
+  const lastContributionDate = contributionDays.at(-1)?.date;
+  if (lastContributionDate === undefined) return chapters;
   const trailingGapDays = differenceInDays(lastContributionDate, snapshot.capturedAtDate) - 1;
   if (trailingGapDays >= DARK_AGE_THRESHOLD_DAYS) {
     chapters.push({

@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { deriveSeedFromHandle } from '../../timeline/derive-seed-from-handle.js';
 import { WORLD_NAMES } from './catalog.js';
 import { resolveWorldName } from './resolve-world-name.js';
+import { itemAt } from '../../collections/item-at.js';
 
 function hashDefault(handle: string): string {
-  return WORLD_NAMES[deriveSeedFromHandle(handle.toLowerCase()) % WORLD_NAMES.length];
+  return itemAt(WORLD_NAMES, deriveSeedFromHandle(handle.toLowerCase()) % WORLD_NAMES.length);
 }
 
 describe('resolveWorldName', () => {

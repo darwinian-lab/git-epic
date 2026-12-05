@@ -1,3 +1,4 @@
+import { itemAt } from '../collections/item-at.js';
 import { differenceInDays } from '../dates/difference-in-days.js';
 import type { ContributionDay } from '../history-snapshot.js';
 import type { RibbonColumn } from './mural-scene.js';
@@ -14,8 +15,8 @@ export type ExactRibbonColumn = RibbonColumn & { count: number };
  * ribbon; every in-span contribution lands in exactly one column, so counts are conserved.
  */
 export function exactRibbonColumns(row: ExportRow, contributionDays: ContributionDay[]): ExactRibbonColumn[] {
-  const firstEra = row.eras[0];
-  const lastEra = row.eras[row.eras.length - 1];
+  const firstEra = itemAt(row.eras, 0);
+  const lastEra = itemAt(row.eras, row.eras.length - 1);
   const spanDays = Math.max(1, differenceInDays(firstEra.startDate, lastEra.endDate));
   const pixelsPerDay = row.width / spanDays;
 
@@ -23,7 +24,8 @@ export function exactRibbonColumns(row: ExportRow, contributionDays: Contributio
   for (const day of contributionDays) {
     const offset = differenceInDays(firstEra.startDate, day.date);
     if (offset < 0 || offset > spanDays) continue;
-    counts[Math.min(spanDays - 1, offset)] += day.count;
+    const columnIndex = Math.min(spanDays - 1, offset);
+    counts[columnIndex] = itemAt(counts, columnIndex) + day.count;
   }
 
   return counts.map((count, offset) => ({

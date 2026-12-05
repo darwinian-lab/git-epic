@@ -1,3 +1,4 @@
+import { itemAt } from '../collections/item-at.js';
 import type { ContributionDay, HistorySnapshot } from '../history-snapshot.js';
 import type { StrengthsResult } from '../strengths/score-strengths.js';
 import type { NarratedChapter } from '../timeline/build-timeline.js';
@@ -34,7 +35,7 @@ export function buildMuralScene(
   const { placements, width } = layOutEras(eras, worldScale);
 
   const placedEras: PlacedEra[] = eras.map((era, index) => {
-    const placement = placements[index];
+    const placement = itemAt(placements, index);
     const eraDays = eraContributionDays(snapshot.contributionDays, era, index === eras.length - 1);
     const eraCount = eraDays.reduce((total, day) => total + day.count, 0);
     return {

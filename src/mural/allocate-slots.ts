@@ -1,3 +1,4 @@
+import { itemAt } from '../collections/item-at.js';
 import { Y_BANDS } from './mural-vocabulary.js';
 import type { EraPlacement } from './era-widths.js';
 import type { MuralSlot, WorldScale } from './mural-scene.js';
@@ -34,7 +35,7 @@ export function allocateSlots(
       x: placement.x + SLOT_INNER_PAD + index * cellWidth,
       width: cellWidth * SLOT_FILL_RATIO,
       baselineY: Y_BANDS.roadBaseline,
-      type: SLOT_TYPE_CYCLE[index % SLOT_TYPE_CYCLE.length],
+      type: itemAt(SLOT_TYPE_CYCLE, index % SLOT_TYPE_CYCLE.length),
     });
   }
   return slots;

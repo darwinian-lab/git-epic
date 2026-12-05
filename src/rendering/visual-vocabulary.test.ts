@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PALETTE, STYLE_MOTION, TYPOGRAPHY } from './visual-vocabulary.js';
+import { itemAt } from '../collections/item-at.js';
 
 const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/;
 
@@ -8,7 +9,7 @@ function relativeLuminance(hexColor: string): number {
     const channel = parseInt(hexColor.slice(offset, offset + 2), 16) / 255;
     return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  return 0.2126 * itemAt(channels, 0) + 0.7152 * itemAt(channels, 1) + 0.0722 * itemAt(channels, 2);
 }
 
 describe('visual vocabulary', () => {

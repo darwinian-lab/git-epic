@@ -44,7 +44,7 @@ describe('prolificacyScene', () => {
     const animations = scene.match(/begin="[\d.]+s" dur="[\d.]+s"/g) ?? [];
     expect(animations.length).toBeGreaterThan(0);
     for (const animation of animations) {
-      const [begin, duration] = (animation.match(/[\d.]+/g) ?? []).map(Number);
+      const [begin = NaN, duration = NaN] = (animation.match(/[\d.]+/g) ?? []).map(Number);
       expect(begin).toBeGreaterThanOrEqual(prolificacySegment.startSeconds + 0.2);
       expect(begin + duration).toBeLessThanOrEqual(fadeOutSeconds);
     }

@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { expectEmbedSafeSvg } from '../test-support/expect-embed-safe-svg.js';
 import { CREDIT_LINE } from '../timeline/attribution.js';
+import { itemAt } from '../collections/item-at.js';
 
 const PROTOTYPE_STYLE_NAMES = [
   'universe-from-first-commit',
@@ -33,7 +34,7 @@ function backgroundFill(svg: string): string {
     /<rect[^>]*width="830"[^>]*height="415"[^>]*fill="(#[0-9a-fA-F]{6})"/,
   );
   if (!canvasRect) throw new Error('No full-canvas rect with a hex fill found');
-  return canvasRect[1];
+  return itemAt(canvasRect, 1);
 }
 
 function relativeLuminance(hexColor: string): number {

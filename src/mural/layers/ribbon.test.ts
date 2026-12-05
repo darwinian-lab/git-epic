@@ -21,6 +21,7 @@ import {
   renderRibbon,
   ribbonColumnColor,
 } from './ribbon.js';
+import { itemAt } from '../../collections/item-at.js';
 
 function narrate(snapshot: HistorySnapshot): NarratedChapter[] {
   return detectChapters(snapshot).map((chapter) => ({ chapter, narration: narrateChapter(chapter) }));
@@ -70,7 +71,7 @@ function columnRects(svg: string): ColumnRect[] {
       y: Number(match[2]),
       width: Number(match[3]),
       height: Number(match[4]),
-      fill: match[5],
+      fill: match[5] ?? '',
     }))
     .filter((rect) => rect.y < Y_BANDS.ribbonBottom && rect.y >= Y_BANDS.roadBaseline - 0.01);
 }
@@ -80,11 +81,11 @@ describe('renderRibbon column geometry', () => {
     const columns = sceneColumns(richScene);
     const rects = columnRects(renderRibbon(richScene.eras, richScene.width, desert));
     expect(rects).toHaveLength(columns.length);
-    expect(rects[0].x).toBeCloseTo(columns[0].x, 2);
-    const last = rects[rects.length - 1];
-    expect(last.x + last.width).toBeCloseTo(columns[columns.length - 1].x + columns[columns.length - 1].width, 2);
+    expect(itemAt(rects, 0).x).toBeCloseTo(itemAt(columns, 0).x, 2);
+    const last = itemAt(rects, rects.length - 1);
+    expect(last.x + last.width).toBeCloseTo(itemAt(columns, columns.length - 1).x + itemAt(columns, columns.length - 1).width, 2);
     for (let index = 1; index < columns.length; index++) {
-      expect(columns[index].x).toBeCloseTo(columns[index - 1].x + columns[index - 1].width, 6);
+      expect(itemAt(columns, index).x).toBeCloseTo(itemAt(columns, index - 1).x + itemAt(columns, index - 1).width, 6);
     }
   });
 
@@ -92,8 +93,8 @@ describe('renderRibbon column geometry', () => {
     const columns = sceneColumns(richScene);
     const rects = columnRects(renderRibbon(richScene.eras, richScene.width, desert));
     for (let index = 0; index < columns.length; index++) {
-      expect(rects[index].x).toBeCloseTo(columns[index].x, 2);
-      expect(rects[index].width).toBeCloseTo(columns[index].width, 2);
+      expect(itemAt(rects, index).x).toBeCloseTo(itemAt(columns, index).x, 2);
+      expect(itemAt(rects, index).width).toBeCloseTo(itemAt(columns, index).width, 2);
     }
   });
 
@@ -164,9 +165,9 @@ describe('renderRibbon honest coverage', () => {
     const rects = columnRects(renderRibbon(richScene.eras, richScene.width, desert));
     expect(rects).toHaveLength(columns.length);
     for (let index = 0; index < columns.length; index++) {
-      expect(rects[index].fill).toBe(ribbonColumnColor(columns[index].density, desert));
-      const expectedHeight = columns[index].density * (Y_BANDS.ribbonBottom - Y_BANDS.roadBaseline);
-      expect(rects[index].height).toBeCloseTo(Number(formatSvgNumber(expectedHeight)), 2);
+      expect(itemAt(rects, index).fill).toBe(ribbonColumnColor(itemAt(columns, index).density, desert));
+      const expectedHeight = itemAt(columns, index).density * (Y_BANDS.ribbonBottom - Y_BANDS.roadBaseline);
+      expect(itemAt(rects, index).height).toBeCloseTo(Number(formatSvgNumber(expectedHeight)), 2);
     }
   });
 });

@@ -45,7 +45,7 @@ export type MuralMotif = {
   count: number;
   standout: boolean;
   label?: string;
-  plaque?: string;
+  plaque?: string | undefined;
 };
 
 /** One present-day badge: a Title-Case strength title, optional digit plaque. */
@@ -71,7 +71,7 @@ export type MuralScene = {
   badges: Badge[];
   subtitle: string;
   presentDayLabel: string;
-  contributionTotalPlaque?: string;
+  contributionTotalPlaque?: string | undefined;
   accessibleTitle: string;
   accessibleDescription: string;
 };

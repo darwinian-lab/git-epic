@@ -32,6 +32,7 @@ import { renderMuralSvg } from './render-mural-svg.js';
 import { WORLD_NAMES, worlds } from './worlds/catalog.js';
 import { resolveWorldName } from './worlds/resolve-world-name.js';
 import { requireDefined } from '../test-support/require-defined.js';
+import { itemAt } from '../collections/item-at.js';
 
 function narrate(snapshot: HistorySnapshot): NarratedChapter[] {
   return detectChapters(snapshot).map((chapter) => ({ chapter, narration: narrateChapter(chapter) }));
@@ -96,7 +97,7 @@ describe('dwell-and-zip done-when suite', () => {
     it('ends the pan on the present-day center at the right edge', () => {
       const s = scene(loadHistorySnapshotFixture('rich-history-account.json'));
       const { track, eraTimings } = buildCameraTrack(s.eras, s.width);
-      expect(eraTimings[eraTimings.length - 1].dwelled).toBe(true);
+      expect(itemAt(eraTimings, eraTimings.length - 1).dwelled).toBe(true);
       expect(track.values[track.values.length - 1]).toBe(CAMERA_WINDOW_WIDTH - s.width);
       expect(track.keySplines[track.keySplines.length - 1]).toBe(DWELL_KEYSPLINE);
     });

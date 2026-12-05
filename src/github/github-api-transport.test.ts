@@ -3,7 +3,7 @@ import { githubApiTransport } from './github-api-transport.js';
 import type { HttpResponse, HttpTransport } from './http-transport.js';
 
 class RecordingTransport implements HttpTransport {
-  readonly calls: { url: string; headers?: Readonly<Record<string, string>> }[] = [];
+  readonly calls: { url: string; headers?: Readonly<Record<string, string>> | undefined }[] = [];
 
   get(url: string, headers?: Readonly<Record<string, string>>): Promise<HttpResponse> {
     this.calls.push({ url, headers });

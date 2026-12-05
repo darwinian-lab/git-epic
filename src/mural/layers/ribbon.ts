@@ -1,3 +1,4 @@
+import { itemAt } from '../../collections/item-at.js';
 import { formatSvgNumber } from '../../rendering/format-svg-number.js';
 import type { PlacedEra, RibbonColumn } from '../mural-scene.js';
 import { MURAL_OUTLINE, MURAL_TYPOGRAPHY, Y_BANDS } from '../mural-vocabulary.js';
@@ -15,7 +16,7 @@ const LEGEND_GAP = 3;
 export function ribbonColumnColor(density: number, world: World): string {
   const ramp = world.ribbonRamp;
   const index = Math.min(ramp.length - 1, Math.max(0, Math.floor(density * ramp.length)));
-  return ramp[index];
+  return itemAt(ramp, index);
 }
 
 /**

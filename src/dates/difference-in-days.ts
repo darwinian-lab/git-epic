@@ -1,7 +1,9 @@
+import { parseIsoDateParts } from './parse-iso-date-parts.js';
+
 const millisecondsPerDay = 24 * 60 * 60 * 1000;
 
 function utcMilliseconds(isoDate: string): number {
-  const [year, month, day] = isoDate.split('-').map(Number);
+  const [year, month, day] = parseIsoDateParts(isoDate);
   return Date.UTC(year, month - 1, day);
 }
 

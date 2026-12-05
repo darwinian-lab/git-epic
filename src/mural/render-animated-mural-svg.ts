@@ -1,3 +1,4 @@
+import { itemAt } from '../collections/item-at.js';
 import { formatSvgNumber } from '../rendering/format-svg-number.js';
 import type { CameraTrack } from './camera-track.js';
 import { BEAT_SETTLE_SECONDS, PLANE_RATE } from './camera-track.js';
@@ -55,7 +56,7 @@ export function renderAnimatedMuralSvg(scene: MuralScene, world: World = desert)
  * fades in exactly as the camera settles on the present-day dwell — the money shot.
  */
 function hudPlane(scene: MuralScene, track: CameraTrack, world: World): string {
-  const presentDay = track.eraTimings[track.eraTimings.length - 1];
+  const presentDay = itemAt(track.eraTimings, track.eraTimings.length - 1);
   const begin = `${formatSvgNumber(presentDay.dwellStartSeconds + BEAT_SETTLE_SECONDS)}s`;
   const finale = renderBadgeFinale(scene, world, { anchorWidth: CAMERA_WINDOW_WIDTH });
   return `<g class="mural-hud">${renderSubtitle(scene)}${finaleFade(finale, begin)}</g>`;
@@ -89,7 +90,7 @@ function midPlane(scene: MuralScene, track: CameraTrack, isSubWindow: boolean, w
 function frontPlane(scene: MuralScene, track: CameraTrack, isSubWindow: boolean, world: World): string {
   const ambient = isSubWindow ? new Set<MuralMotif>() : selectAmbientMotifs(scene);
   const eraGroups = scene.eras
-    .map((era, index) => renderEraGroup(scene, era, track.eraTimings[index], !isSubWindow, ambient, world))
+    .map((era, index) => renderEraGroup(scene, era, itemAt(track.eraTimings, index), !isSubWindow, ambient, world))
     .join('');
   const body =
     renderEraGround(0, scene.width, scene.eras, world) +

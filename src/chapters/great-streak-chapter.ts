@@ -22,15 +22,15 @@ export function detectGreatStreakChapters(snapshot: HistorySnapshot): GreatStrea
 function findLongestStreak(contributionDates: string[]): Streak | null {
   let longest: Streak | null = null;
   let streakStartDate: string | null = null;
-  for (let dateIndex = 0; dateIndex < contributionDates.length; dateIndex += 1) {
-    streakStartDate ??= contributionDates[dateIndex];
+  for (const [dateIndex, contributionDate] of contributionDates.entries()) {
+    streakStartDate ??= contributionDate;
     const nextDate = contributionDates.at(dateIndex + 1);
-    if (nextDate !== undefined && differenceInDays(contributionDates[dateIndex], nextDate) === 1) {
+    if (nextDate !== undefined && differenceInDays(contributionDate, nextDate) === 1) {
       continue;
     }
-    const lengthDays = differenceInDays(streakStartDate, contributionDates[dateIndex]) + 1;
+    const lengthDays = differenceInDays(streakStartDate, contributionDate) + 1;
     if (longest === null || lengthDays > longest.lengthDays) {
-      longest = { startDate: streakStartDate, endDate: contributionDates[dateIndex], lengthDays };
+      longest = { startDate: streakStartDate, endDate: contributionDate, lengthDays };
     }
     streakStartDate = null;
   }

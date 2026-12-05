@@ -17,6 +17,7 @@ import { renderEraMotifs, renderMotifs } from './motifs.js';
 import { renderRibbon } from './ribbon.js';
 import { renderStructures } from './structures.js';
 import { requireDefined } from '../../test-support/require-defined.js';
+import { itemAt } from '../../collections/item-at.js';
 
 function narrate(snapshot: HistorySnapshot): NarratedChapter[] {
   return detectChapters(snapshot).map((chapter) => ({ chapter, narration: narrateChapter(chapter) }));
@@ -55,7 +56,7 @@ function makeStrengths(
       rawValue: override?.rawValue ?? 0,
     };
   }).sort((a, b) => b.reach - a.reach);
-  return { ranked, topDimension: ranked[0], unavailable: [], dominantLanguage: null };
+  return { ranked, topDimension: itemAt(ranked, 0), unavailable: [], dominantLanguage: null };
 }
 
 function fakeEra(x: number, width: number): PlacedEra {
@@ -154,12 +155,12 @@ describe('renderMotifs per-profile shapes', () => {
 describe('renderMotifs accent lookup', () => {
   it('colors a dominant-language banner with its language accent', () => {
     const svg = renderMotif(labelledBanner('TypeScript'), 'town');
-    expect(svg).toContain(desert.languageAccent.TypeScript);
+    expect(svg).toContain(desert.languageAccent['TypeScript']);
   });
 
   it('falls back to the neutral accent for an unknown language', () => {
     const svg = renderMotif(labelledBanner('Brainfuck'), 'town');
-    expect(svg).not.toContain(desert.languageAccent.TypeScript);
+    expect(svg).not.toContain(desert.languageAccent['TypeScript']);
     expect(svg).toContain(desert.structureAccent);
   });
 });

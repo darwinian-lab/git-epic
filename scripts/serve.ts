@@ -4,9 +4,9 @@ import { createInMemoryEpicCache } from '../src/service/in-memory-epic-cache.js'
 import { routeServiceRequest } from '../src/service/route-service-request.js';
 
 const DEFAULT_PORT = 8080;
-const port = Number(process.env.PORT ?? DEFAULT_PORT);
+const port = Number(process.env['PORT'] ?? DEFAULT_PORT);
 const cache = createInMemoryEpicCache();
-const transport = githubApiTransport(process.env.GITHUB_TOKEN);
+const transport = githubApiTransport(process.env['GITHUB_TOKEN']);
 
 const server = createServer((request, response) => {
   void (async () => {

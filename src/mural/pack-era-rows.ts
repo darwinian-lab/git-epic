@@ -1,3 +1,4 @@
+import { itemAt } from '../collections/item-at.js';
 import type { PlacedEra } from './mural-scene.js';
 import { HEADER_HEIGHT, MURAL_HEIGHT, ROW_GAP } from './mural-vocabulary.js';
 
@@ -36,8 +37,8 @@ export function packEraRows(eras: PlacedEra[], rowWidth: number): ExportRow[] {
 }
 
 function closeRow(eras: PlacedEra[], index: number): ExportRow {
-  const first = eras[0];
-  const last = eras[eras.length - 1];
+  const first = itemAt(eras, 0);
+  const last = itemAt(eras, eras.length - 1);
   const startX = first.x;
   const endX = last.x + last.width;
   return { eras, startX, endX, width: endX - startX, index };

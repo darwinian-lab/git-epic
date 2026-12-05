@@ -1,3 +1,4 @@
+import { itemAt } from '../collections/item-at.js';
 const unitsAndTeens = [
   'zero',
   'one',
@@ -40,14 +41,14 @@ function spellBelowThousand(value: number): string {
   const hundredsPart = Math.floor(value / 100);
   const belowHundred = value % 100;
   if (hundredsPart === 0) return spellBelowHundred(belowHundred);
-  const head = `${unitsAndTeens[hundredsPart]} hundred`;
+  const head = `${itemAt(unitsAndTeens, hundredsPart)} hundred`;
   if (belowHundred === 0) return head;
   return `${head} and ${spellBelowHundred(belowHundred)}`;
 }
 
 function spellBelowHundred(value: number): string {
-  if (value < 20) return unitsAndTeens[value];
-  const ten = tens[Math.floor(value / 10)];
+  if (value < 20) return itemAt(unitsAndTeens, value);
+  const ten = itemAt(tens, Math.floor(value / 10));
   const unit = value % 10;
-  return unit === 0 ? ten : `${ten}-${unitsAndTeens[unit]}`;
+  return unit === 0 ? ten : `${ten}-${itemAt(unitsAndTeens, unit)}`;
 }

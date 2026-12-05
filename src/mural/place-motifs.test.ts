@@ -10,6 +10,7 @@ import { compactCount } from './compact-count.js';
 import type { PlacedEra } from './mural-scene.js';
 import { MAX_BOULEVARD_BANNERS, placeMotifs } from './place-motifs.js';
 import { requireDefined } from '../test-support/require-defined.js';
+import { itemAt } from '../collections/item-at.js';
 
 function inputsFor(fixtureFileName: string): { eras: PlacedEra[]; strengths: StrengthsResult } {
   const snapshot = loadHistorySnapshotFixture(fixtureFileName);
@@ -53,7 +54,7 @@ function makeStrengths(
       rawValue: override?.rawValue ?? 0,
     };
   }).sort((a, b) => b.reach - a.reach);
-  return { ranked, topDimension: ranked[0], unavailable: [], dominantLanguage: null };
+  return { ranked, topDimension: itemAt(ranked, 0), unavailable: [], dominantLanguage: null };
 }
 
 function fakeEra(x: number, width: number): PlacedEra {
@@ -121,9 +122,9 @@ describe('placeMotifs grace floor', () => {
       const hosting = placed.filter((era) => era.motifs.length > 0);
       expect(hosting).toHaveLength(1);
       expect(hosting[0]).toBe(placed[placed.length - 1]);
-      expect(hosting[0].motifs).toHaveLength(1);
-      expect(hosting[0].motifs[0].plaque).toBeUndefined();
-      expect(hosting[0].motifs[0].standout).toBe(false);
+      expect(itemAt(hosting, 0).motifs).toHaveLength(1);
+      expect(itemAt(itemAt(hosting, 0).motifs, 0).plaque).toBeUndefined();
+      expect(itemAt(itemAt(hosting, 0).motifs, 0).standout).toBe(false);
     });
   }
 });
@@ -162,7 +163,7 @@ describe('placeMotifs spike monument', () => {
 
     const standouts = motifs.filter((motif) => motif.standout);
     expect(standouts).toHaveLength(1);
-    expect(standouts[0].dimension).toBe('stars');
+    expect(itemAt(standouts, 0).dimension).toBe('stars');
   });
 
   it('does not fire when the widest gap is only one tier', () => {
@@ -191,7 +192,7 @@ describe('placeMotifs geometry', () => {
         expect(motif.x + motif.width).toBeLessThanOrEqual(era.x + era.width + 1e-6);
       }
       for (let index = 0; index + 1 < ordered.length; index++) {
-        expect(ordered[index].x + ordered[index].width).toBeLessThanOrEqual(ordered[index + 1].x + 1e-6);
+        expect(itemAt(ordered, index).x + itemAt(ordered, index).width).toBeLessThanOrEqual(itemAt(ordered, index + 1).x + 1e-6);
       }
     }
   });

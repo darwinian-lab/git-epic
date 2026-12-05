@@ -61,7 +61,7 @@ function dominantLanguageOfYear(
   if (incumbentLanguage !== null && leadingLanguages.includes(incumbentLanguage)) {
     return incumbentLanguage;
   }
-  return leadingLanguages[0];
+  return leadingLanguages[0] ?? null;
 }
 
 function yearOf(date: string): number {

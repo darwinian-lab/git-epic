@@ -6,6 +6,7 @@ import { scoreStrengths } from './score-strengths.js';
 import { DIMENSION_TIER_THRESHOLDS } from './tier-thresholds.js';
 import { RANKING_TIE_BREAK_ORDER, STRENGTH_DIMENSIONS } from './strength-dimensions.js';
 import { requireDefined } from '../test-support/require-defined.js';
+import { itemAt } from '../collections/item-at.js';
 
 function contributionDays(total: number) {
   return total === 0 ? [] : [{ date: '2024-01-01', count: total }];
@@ -30,7 +31,7 @@ describe('scoreStrengths', () => {
 
     expect(result.topDimension).toBe(result.ranked[0]);
     for (let i = 1; i < result.ranked.length; i++) {
-      expect(result.ranked[i - 1].reach).toBeGreaterThanOrEqual(result.ranked[i].reach);
+      expect(itemAt(result.ranked, i - 1).reach).toBeGreaterThanOrEqual(itemAt(result.ranked, i).reach);
     }
     const stars = result.ranked.find((score) => score.dimension === 'stars');
     expect(stars?.tier).toBe(4);
@@ -136,7 +137,7 @@ describe('scoreStrengths', () => {
     const [t1, t2, t3, t4] = DIMENSION_TIER_THRESHOLDS.stars;
     const samples = [0, 1, t1, t2, t3, t4, t4 * 10];
     for (let i = 1; i < samples.length; i++) {
-      expect(reachForStars(samples[i])).toBeGreaterThanOrEqual(reachForStars(samples[i - 1]));
+      expect(reachForStars(itemAt(samples, i))).toBeGreaterThanOrEqual(reachForStars(itemAt(samples, i - 1)));
     }
     expect(reachForStars(t4)).toBe(1);
     expect(reachForStars(t4 * 10)).toBe(1);

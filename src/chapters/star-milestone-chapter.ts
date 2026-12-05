@@ -15,15 +15,12 @@ export function detectStarMilestoneChapters(snapshot: HistorySnapshot): StarMile
   let nextThresholdIndex = 0;
   for (const repository of repositoriesByCreationThenName) {
     cumulativeStarCount += repository.starCount;
-    while (
-      nextThresholdIndex < STAR_MILESTONE_THRESHOLDS.length &&
-      cumulativeStarCount >= STAR_MILESTONE_THRESHOLDS[nextThresholdIndex]
+    for (
+      let threshold = STAR_MILESTONE_THRESHOLDS[nextThresholdIndex];
+      threshold !== undefined && cumulativeStarCount >= threshold;
+      threshold = STAR_MILESTONE_THRESHOLDS[nextThresholdIndex]
     ) {
-      chapters.push({
-        kind: 'star-milestone',
-        date: repository.createdDate,
-        threshold: STAR_MILESTONE_THRESHOLDS[nextThresholdIndex],
-      });
+      chapters.push({ kind: 'star-milestone', date: repository.createdDate, threshold });
       nextThresholdIndex += 1;
     }
   }

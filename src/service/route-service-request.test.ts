@@ -62,7 +62,7 @@ describe('routeServiceRequest', () => {
       const response = await routeServiceRequest({ method, url: '/octocat.svg' }, deps(await freshCache()));
 
       expect(response.status).toBe(405);
-      expect(response.headers.Allow).toBe('GET');
+      expect(response.headers['Allow']).toBe('GET');
       expect(response.headers['Content-Type']).toBe('text/plain; charset=utf-8');
     }
   });

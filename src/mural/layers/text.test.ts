@@ -33,7 +33,7 @@ const brandNewScene = scene(
 );
 
 function textContents(svg: string): string[] {
-  return [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((match) => match[1]);
+  return [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((match) => match[1] ?? '');
 }
 
 describe('renderText visible strings', () => {

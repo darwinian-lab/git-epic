@@ -35,12 +35,11 @@ export function partitionEras(
 
   const eras: MuralEra[] = [];
   let startDate = spanStart;
-  for (let index = 0; index < anchoredChapters.length; index++) {
-    const nextAnchorDate =
-      index + 1 < anchoredChapters.length ? anchoredChapters[index + 1].anchorDate : spanEnd;
-    const endDate = midpointDate(anchoredChapters[index].anchorDate, nextAnchorDate);
+  for (const [index, anchoredChapter] of anchoredChapters.entries()) {
+    const nextAnchorDate = anchoredChapters[index + 1]?.anchorDate ?? spanEnd;
+    const endDate = midpointDate(anchoredChapter.anchorDate, nextAnchorDate);
     eras.push({
-      chapter: anchoredChapters[index].chapter,
+      chapter: anchoredChapter.chapter,
       startDate,
       endDate,
       tier: deriveTier(startDate, spanStart, spanEnd),
