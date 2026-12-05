@@ -4,6 +4,7 @@ import { detectChapters } from '../chapters/detect-chapters.js';
 import { narrateChapter } from '../narration/narrate-chapter.js';
 import { buildHistorySnapshot } from '../test-support/build-history-snapshot.js';
 import { loadHistorySnapshotFixture } from '../test-support/load-history-snapshot-fixture.js';
+import type { HistorySnapshot } from '../history-snapshot.js';
 import { buildTimeline } from './build-timeline.js';
 import type { NarratedChapter } from './build-timeline.js';
 
@@ -128,5 +129,24 @@ describe('buildTimeline', () => {
 
   it('is deterministic for the same fixture', () => {
     expect(singleContributionTimeline()).toEqual(singleContributionTimeline());
+  });
+});
+
+describe('buildTimeline present-day contribution total', () => {
+  const presentDayCard = (snapshot: HistorySnapshot) =>
+    buildTimeline(snapshot, []).segments.find((segment) => segment.kind === 'present-day-card');
+
+  it('carries the compact sum of contribution days', () => {
+    const snapshot = buildHistorySnapshot({
+      contributionDays: [
+        { date: '2020-01-01', count: 1000 },
+        { date: '2020-01-02', count: 234 },
+      ],
+    });
+    expect(presentDayCard(snapshot)).toMatchObject({ contributionTotalPlaque: '1.2k' });
+  });
+
+  it('carries none without contribution days', () => {
+    expect(presentDayCard(buildHistorySnapshot({ contributionDays: [] }))?.contributionTotalPlaque).toBeUndefined();
   });
 });

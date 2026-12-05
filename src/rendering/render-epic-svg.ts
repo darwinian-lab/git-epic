@@ -140,8 +140,19 @@ function presentDayCardContent(segment: PresentDayCardSegment): string {
       fontSize: 15,
       fill: PALETTE.dimText,
       letterSpacing: 2,
-    })
+    }) +
+    contributionTotalPlaque(segment)
   );
+}
+
+function contributionTotalPlaque(segment: PresentDayCardSegment): string {
+  if (!segment.contributionTotalPlaque) return '';
+  return centeredText(segment.contributionTotalPlaque, CENTER_X, 290, {
+    fontSize: 22,
+    fill: 'url(#gilded)',
+    fontWeight: 'bold',
+    letterSpacing: 2,
+  });
 }
 
 function renderAmbientLayer(

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { detectChapters } from '../chapters/detect-chapters.js';
 import type { HistorySnapshot } from '../history-snapshot.js';
 import { narrateChapter } from '../narration/narrate-chapter.js';
+import { buildHistorySnapshot } from '../test-support/build-history-snapshot.js';
 import { expectEmbedSafeSvg } from '../test-support/expect-embed-safe-svg.js';
 import { loadHistorySnapshotFixture } from '../test-support/load-history-snapshot-fixture.js';
 import { buildTimeline } from '../timeline/build-timeline.js';
@@ -306,5 +307,20 @@ describe('renderEpicSvg', () => {
     expect(svg).toContain('A&amp;B&lt;C&gt;');
     expect(svg).toContain('The Epic of a&amp;b&lt;c&gt;');
     expect(svg).not.toContain('a&b<c>');
+  });
+});
+
+describe('present-day card contribution total', () => {
+  it('renders the total plaque when the segment has one', () => {
+    const timeline = buildTimeline(
+      buildHistorySnapshot({ contributionDays: [{ date: '2020-01-01', count: 1234 }] }),
+      [],
+    );
+    expect(renderEpicSvg(timeline)).toContain('>1.2k</text>');
+  });
+
+  it('renders no plaque without contribution days', () => {
+    const timeline = buildTimeline(buildHistorySnapshot({ contributionDays: [] }), []);
+    expect(renderEpicSvg(timeline)).not.toMatch(/font-size="22"[^>]*>[^<]*<\/text>/);
   });
 });

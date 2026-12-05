@@ -113,3 +113,17 @@ describe('renderText in the full strip', () => {
     expect(textContents(svg)).toContain(escapeXmlText(brandNewScene.subtitle));
   });
 });
+
+describe('renderText contribution total plaque', () => {
+  it('renders the plaque in the present-day stretch when the scene has one', () => {
+    const contents = textContents(renderText({ ...richScene, contributionTotalPlaque: '1.2k' }));
+    expect(contents).toContain('1.2k');
+  });
+
+  it('renders only the present-day label there when the scene has no plaque', () => {
+    const withLabelOnly = renderText({ ...richScene, contributionTotalPlaque: undefined });
+    const withPlaque = renderText({ ...richScene, contributionTotalPlaque: '1.2k' });
+    expect(withPlaque.length).toBeGreaterThan(withLabelOnly.length);
+    expect(textContents(withLabelOnly)).not.toContain('1.2k');
+  });
+});

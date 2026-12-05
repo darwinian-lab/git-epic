@@ -1,4 +1,5 @@
 import type { HistorySnapshot } from '../history-snapshot.js';
+import { contributionTotalPlaque } from '../mural/contribution-total-plaque.js';
 import type { Chapter } from '../chapters/chapter.js';
 import type { ChapterSceneSegment, Timeline, TimelineSegment } from './timeline.js';
 import { CREDIT_LINE, epicOfLine } from './attribution.js';
@@ -46,6 +47,7 @@ export function buildTimeline(
     startSeconds: nextStartSeconds,
     durationSeconds: PRESENT_DAY_CARD_SECONDS,
     capturedAtDate: snapshot.capturedAtDate,
+    contributionTotalPlaque: contributionTotalPlaque(snapshot.contributionDays),
   });
 
   return {
