@@ -25,7 +25,7 @@ const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 
 
 export function spellExactCount(count: number): string {
   if (!Number.isInteger(count) || count < 1 || count > 99999) {
-    throw new RangeError(`count must be an integer in 1..99999, got: ${count}`);
+    throw new RangeError(`count must be an integer in 1..99999, got: ${String(count)}`);
   }
   const thousandsPart = Math.floor(count / 1000);
   const belowThousand = count % 1000;

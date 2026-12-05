@@ -69,7 +69,7 @@ describe('writeCapturedSnapshotFile', () => {
     const outputPath = join(temporaryDirectory(), 'octocat.json');
     writeFileSync(outputPath, 'already here');
 
-    expect(() => writeCapturedSnapshotFile(buildHistorySnapshot(), outputPath)).toThrow(
+    expect(() => { writeCapturedSnapshotFile(buildHistorySnapshot(), outputPath); }).toThrow(
       `Refusing to overwrite existing file: ${outputPath}`,
     );
 

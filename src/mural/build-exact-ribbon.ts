@@ -38,7 +38,7 @@ export function exactRibbonColumns(row: ExportRow, contributionDays: Contributio
 export function buildExactRibbon(row: ExportRow, contributionDays: ContributionDay[]): RibbonColumn[] {
   const merged: RibbonColumn[] = [];
   for (const { x, width, density } of exactRibbonColumns(row, contributionDays)) {
-    const previous = merged[merged.length - 1];
+    const previous = merged.at(-1);
     if (previous && previous.density === density) {
       previous.width += width;
     } else {

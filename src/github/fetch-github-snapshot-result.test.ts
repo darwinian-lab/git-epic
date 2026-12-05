@@ -15,7 +15,7 @@ function describeFetchResult(result: FetchGitHubSnapshotResult): string {
     case 'organization':
       return `organization:${result.handle}`;
     case 'rate-limited':
-      return `retry:${result.retryAfterSeconds ?? 'unknown'}`;
+      return `retry:${String(result.retryAfterSeconds ?? 'unknown')}`;
     default:
       return assertNever(result);
   }

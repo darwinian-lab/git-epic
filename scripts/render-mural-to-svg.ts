@@ -3,7 +3,8 @@ import { basename, dirname, join } from 'node:path';
 import type { HistorySnapshot } from '../src/history-snapshot.js';
 import { renderMural } from '../src/render-mural.js';
 
-const [fixturePath, outputPathArgument] = process.argv.slice(2);
+const fixturePath = process.argv.at(2);
+const outputPathArgument = process.argv.at(3);
 if (!fixturePath) {
   console.error('usage: pnpm render-mural <fixture-path> [output-path]');
   process.exit(1);

@@ -3,7 +3,8 @@ import { basename, dirname, join } from 'node:path';
 import type { HistorySnapshot } from '../src/history-snapshot.js';
 import { renderEpic } from '../src/render-epic.js';
 
-const [fixturePath, outputPathArgument] = process.argv.slice(2);
+const fixturePath = process.argv.at(2);
+const outputPathArgument = process.argv.at(3);
 if (!fixturePath) {
   console.error('usage: pnpm render-fixture <fixture-path> [output-path]');
   process.exit(1);

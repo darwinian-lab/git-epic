@@ -79,7 +79,7 @@ function parseTooltipContributionCount(html: string, element: string): number {
   }
 
   const tooltipPattern = new RegExp(`<tool-tip[^>]*\\bfor="${escapeRegExp(id)}"[^>]*>(?<label>.*?)</tool-tip>`, 's');
-  const label = html.match(tooltipPattern)?.groups?.label?.trim();
+  const label = html.match(tooltipPattern)?.groups?.label.trim();
   if (!label || label.startsWith('No contributions')) {
     return 0;
   }

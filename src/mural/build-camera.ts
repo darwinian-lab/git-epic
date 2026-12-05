@@ -194,6 +194,6 @@ function reportZippedEras(eras: PlacedEra[], dwelledIndices: number[]): void {
     .map((era, index) => ({ era, index }))
     .filter(({ index }) => !dwelled.has(index));
   if (zipped.length === 0) return;
-  const labels = zipped.map(({ era, index }) => era.chapter?.kind ?? `era-${index}`);
-  console.warn(`camera track zipped ${zipped.length} era(s): ${labels.join(', ')}`);
+  const labels = zipped.map(({ era, index }) => era.chapter?.kind ?? `era-${String(index)}`);
+  console.warn(`camera track zipped ${String(zipped.length)} era(s): ${labels.join(', ')}`);
 }

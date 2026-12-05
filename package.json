@@ -36,7 +36,7 @@
     "build": "tsc -p tsconfig.build.json",
     "capture-github-snapshot": "tsx scripts/capture-github-snapshot.ts",
     "test": "vitest run",
-    "lint": "eslint src",
+    "lint": "eslint src scripts",
     "render-fixture": "tsx scripts/render-fixture-to-svg.ts",
     "render-mural": "tsx scripts/render-mural-to-svg.ts",
     "render-github-handle": "tsx scripts/render-github-handle-to-svg.ts",

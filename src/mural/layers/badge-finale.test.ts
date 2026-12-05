@@ -13,6 +13,7 @@ import type { Badge, MuralScene } from '../mural-scene.js';
 import { MURAL_HEIGHT } from '../mural-vocabulary.js';
 import { desert } from '../worlds/desert.js';
 import { renderBadgeFinale } from './badge-finale.js';
+import { requireDefined } from '../../test-support/require-defined.js';
 
 function narrate(snapshot: HistorySnapshot): NarratedChapter[] {
   return detectChapters(snapshot).map((chapter) => ({ chapter, narration: narrateChapter(chapter) }));
@@ -118,7 +119,7 @@ describe('renderBadgeFinale geometry', () => {
     const panel = panelGeometry(svg);
     expect(panel.x).toBeGreaterThanOrEqual(0);
     expect(panel.x + panel.width).toBeLessThanOrEqual(scene.width);
-    const fontSize = Number(svg.match(/font-size="([\d.]+)"/)![1]);
+    const fontSize = Number(requireDefined(svg.match(/font-size="([\d.]+)"/), 'font-size attribute')[1]);
     expect(fontSize).toBeLessThan(12);
     expect(fontSize).toBeGreaterThanOrEqual(7);
   });

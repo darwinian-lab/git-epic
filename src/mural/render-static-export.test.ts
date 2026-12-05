@@ -104,11 +104,11 @@ describe('renderStaticExport rows', () => {
   it('clips each row at [0, row.width] x MURAL_HEIGHT', () => {
     const svg = render();
     for (const row of richRows) {
-      expect(svg).toContain(`<clipPath id="export-row-${row.index}">`);
+      expect(svg).toContain(`<clipPath id="export-row-${String(row.index)}">`);
       expect(svg).toContain(
         `<rect x="0" y="0" width="${formatSvgNumber(row.width)}" height="${formatSvgNumber(MURAL_HEIGHT)}"/>`,
       );
-      expect(svg).toContain(`clip-path="url(#export-row-${row.index})"`);
+      expect(svg).toContain(`clip-path="url(#export-row-${String(row.index)})"`);
     }
   });
 

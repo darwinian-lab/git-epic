@@ -7,7 +7,6 @@ import type { NarratedChapter } from '../timeline/build-timeline.js';
 export const PRESENT_DAY_LABEL = 'PRESENT DAY';
 
 const PRESENT_DAY_TITLE = 'PRESENT DAY';
-const DEFAULT_ERA_TITLE = 'AN EPIC UNFOLDS';
 const DEFAULT_DESCRIPTION = 'A public forge journey, freshly begun.';
 
 /** All-caps title per chapter kind; the Record shape is the exhaustiveness guard. */
@@ -23,7 +22,7 @@ const ERA_TITLE_BY_KIND: Record<Chapter['kind'], string> = {
 
 export function eraTitle(chapter: Chapter | null): string {
   if (chapter === null) return PRESENT_DAY_TITLE;
-  return ERA_TITLE_BY_KIND[chapter.kind] ?? DEFAULT_ERA_TITLE;
+  return ERA_TITLE_BY_KIND[chapter.kind];
 }
 
 /** Handle plus one real fact; falls back to the origin year, never empty. */

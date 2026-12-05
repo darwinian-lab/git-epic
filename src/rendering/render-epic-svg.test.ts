@@ -46,7 +46,7 @@ describe('renderEpicSvg', () => {
     expect(hiddenGroups.length).toBe(timeline.segments.length + 1);
     for (const segment of timeline.segments) {
       expect(svg).toContain(
-        `<animate attributeName="opacity" begin="${segment.startSeconds}s" dur="${segment.durationSeconds}s"`,
+        `<animate attributeName="opacity" begin="${String(segment.startSeconds)}s" dur="${String(segment.durationSeconds)}s"`,
       );
     }
   });
@@ -56,7 +56,7 @@ describe('renderEpicSvg', () => {
     const svg = renderEpicSvg(timeline);
     expect(svg).toContain('>The Epic of first-spark</text>');
     expect(svg).toContain('>✦ forge yours at git-epic.dev</text>');
-    expect(svg).toContain(`begin="${timeline.replayEndSeconds}s"`);
+    expect(svg).toContain(`begin="${String(timeline.replayEndSeconds)}s"`);
     expect(svg).toContain('repeatCount="indefinite"');
   });
 

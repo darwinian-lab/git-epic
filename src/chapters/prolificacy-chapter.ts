@@ -21,7 +21,7 @@ export function detectProlificacyChapters(snapshot: HistorySnapshot): Prolificac
     if (contributionCount < priorYearContributionCount * 2) continue;
     chapters.push({
       kind: 'prolificacy',
-      date: `${year}-01-01`,
+      date: `${String(year)}-01-01`,
       year,
       contributionCount,
       priorYearContributionCount,

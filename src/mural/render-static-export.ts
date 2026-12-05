@@ -81,7 +81,7 @@ function renderRow(
   world: World,
   contributionDays: ContributionDay[],
 ): string {
-  const clipId = `export-row-${row.index}`;
+  const clipId = `export-row-${String(row.index)}`;
   const shift = (inner: string): string =>
     `<g transform="translate(${formatSvgNumber(-row.startX)},0)">${inner}</g>`;
   return (

@@ -35,9 +35,10 @@ function topMotifKind(snapshot: HistorySnapshot): string | undefined {
   const rankIndex = new Map<StrengthDimension, number>(
     scoreStrengths(snapshot).ranked.map((score, index) => [score.dimension, index]),
   );
-  const [top] = motifsOf(sceneFor(snapshot))
+  const top = motifsOf(sceneFor(snapshot))
     .slice()
-    .sort((a, b) => (rankIndex.get(a.dimension) ?? 0) - (rankIndex.get(b.dimension) ?? 0));
+    .sort((a, b) => (rankIndex.get(a.dimension) ?? 0) - (rankIndex.get(b.dimension) ?? 0))
+    .at(0);
   return top?.kind;
 }
 

@@ -42,7 +42,7 @@ export function renderLegend(anchorWidth: number, world: World): string {
   const lowX = swatchesStart - LEGEND_GAP;
   const swatches = ramp.map((color, index) => {
     const x = swatchesStart + index * (LEGEND_SWATCH + LEGEND_GAP);
-    return `<rect x="${formatSvgNumber(x)}" y="${formatSvgNumber(LEGEND_Y - LEGEND_SWATCH)}" width="${LEGEND_SWATCH}" height="${LEGEND_SWATCH}" fill="${color}"/>`;
+    return `<rect x="${formatSvgNumber(x)}" y="${formatSvgNumber(LEGEND_Y - LEGEND_SWATCH)}" width="${String(LEGEND_SWATCH)}" height="${String(LEGEND_SWATCH)}" fill="${color}"/>`;
   }).join('');
   const highX = swatchesStart + swatchesWidth + LEGEND_GAP;
   return (

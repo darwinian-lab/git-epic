@@ -10,7 +10,7 @@ class RecordingTransport implements HttpTransport {
     this.responsesByUrl = new Map(Object.entries(responsesByUrl));
   }
 
-  async get(url: string): Promise<HttpResponse> {
+  get(url: string): Promise<HttpResponse> {
     this.requestedUrls.push(url);
     const response = this.responsesByUrl.get(url);
     if (!response) {
@@ -19,7 +19,7 @@ class RecordingTransport implements HttpTransport {
     if (response instanceof Error) {
       throw response;
     }
-    return response;
+    return Promise.resolve(response);
   }
 }
 

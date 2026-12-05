@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { deriveWorldScale } from '../mural/derive-world-scale.js';
 import { loadHistorySnapshotFixture } from '../test-support/load-history-snapshot-fixture.js';
 import { scoreStrengths } from './score-strengths.js';
+import { requireDefined } from '../test-support/require-defined.js';
 
 const SPIKE_BASELINE = { camp: 0, town: 1, metropolis: 2 } as const;
 
@@ -16,17 +17,17 @@ describe('stage-2 strength fixtures', () => {
 
     expect(result.topDimension.dimension).toBe('languageBreadth');
     expect(result.dominantLanguage).not.toBeNull();
-    expect(result.dominantLanguage!.repoShare).toBeLessThan(0.5);
+    expect(requireDefined(result.dominantLanguage, 'a dominant language').repoShare).toBeLessThan(0.5);
   });
 
   it('star-heavy tops stars, leads a specialist language, and clears the spike gap', () => {
     const result = score('star-heavy-account.json');
 
     expect(result.topDimension.dimension).toBe('stars');
-    expect(result.dominantLanguage!.repoShare).toBeGreaterThanOrEqual(0.5);
+    expect(requireDefined(result.dominantLanguage, 'a dominant language').repoShare).toBeGreaterThanOrEqual(0.5);
 
     const baseline = SPIKE_BASELINE[deriveWorldScale(result)];
-    const stars = result.ranked.find((s) => s.dimension === 'stars')!;
+    const stars = requireDefined(result.ranked.find((s) => s.dimension === 'stars'), 'the stars score');
     expect(stars.tier).toBeGreaterThanOrEqual(baseline + 2);
   });
 
@@ -34,7 +35,7 @@ describe('stage-2 strength fixtures', () => {
     const result = score('pr-heavy-account.json');
 
     expect(result.topDimension.dimension).toBe('pullRequests');
-    const stars = result.ranked.find((s) => s.dimension === 'stars')!;
+    const stars = requireDefined(result.ranked.find((s) => s.dimension === 'stars'), 'the stars score');
     expect(stars.tier).toBeLessThanOrEqual(1);
   });
 

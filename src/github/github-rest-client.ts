@@ -39,7 +39,7 @@ export async function fetchGitHubPublicProfile(
     return { kind: 'not-found', handle: handle.lookup };
   }
 
-  const user = parseJson<GitHubUserResponse>(userResponse);
+  const user = parseJson(userResponse) as GitHubUserResponse;
   if (user.type === 'Organization') {
     return { kind: 'organization', handle: user.login };
   }
@@ -75,7 +75,7 @@ async function fetchRepositories(
       return rateLimit;
     }
 
-    repositories.push(...parseJson<GitHubRepositoryResponse[]>(response).map(toRepositorySummary));
+    repositories.push(...(parseJson(response) as GitHubRepositoryResponse[]).map(toRepositorySummary));
     nextUrl = parseNextLink(response.headers.get('link'));
   }
 
@@ -143,8 +143,8 @@ function parseNextLink(linkHeader: string | undefined): string | null {
   return null;
 }
 
-function parseJson<Value>(response: HttpResponse): Value {
-  return JSON.parse(response.body) as Value;
+function parseJson(response: HttpResponse): unknown {
+  return JSON.parse(response.body);
 }
 
 function toUtcDate(dateTime: string): string {
